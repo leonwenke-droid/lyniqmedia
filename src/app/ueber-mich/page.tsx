@@ -157,6 +157,7 @@ export default function UeberMich() {
           {
             label: "// WER ICH BIN",
             text: "Du bekommst keinen Agentur-Account-Manager der dein Projekt delegiert. Du arbeitest direkt mit dem Entwickler — Leon Wenke, 19, Solo-Founder aus Leer in Ostfriesland. Ich entwickle individuelle KI-Software und digitale Produkte für KMU, die schnelle Ergebnisse brauchen ohne monatelange Agentur-Prozesse.",
+            note: "Zertifiziert von Anthropic in KI-Entwicklung.",
           },
           {
             label: "// WAS MICH ANTREIBT",
@@ -200,6 +201,29 @@ export default function UeberMich() {
             >
               {section.text}
             </p>
+            {"note" in section && section.note ? (
+              <p
+                style={{
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: "14px",
+                  fontWeight: 300,
+                  color: "rgba(245,249,255,0.4)",
+                  lineHeight: 1.6,
+                  margin: "14px 0 0",
+                }}
+              >
+                <Link
+                  href="/zertifikate"
+                  style={{
+                    color: "rgba(245,249,255,0.4)",
+                    textDecoration: "none",
+                    borderBottom: "0.5px solid rgba(245,249,255,0.15)",
+                  }}
+                >
+                  {section.note}
+                </Link>
+              </p>
+            ) : null}
           </div>
         ))}
 

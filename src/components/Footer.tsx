@@ -1,5 +1,6 @@
 "use client";
 
+import AnthropicMark from "@/components/AnthropicMark";
 import LyniqMark from "@/components/LyniqMark";
 import { CONSENT_KEY } from "@/lib/consent";
 import { LINKEDIN_URL } from "@/lib/social-links";
@@ -289,40 +290,51 @@ export default function Footer() {
       </div>
 
       <div className="site-footer__bar">
-        <span
-          style={{
-            fontFamily: "JetBrains Mono, monospace",
-            fontSize: "10px",
-            letterSpacing: "1px",
-            lineHeight: 1.7,
-            color: "rgba(245,249,255,0.18)",
-          }}
-        >
-          © 2026 LYNIQ · Leon Wenke
-          <br />
-          Alte Poststraße 17a, 26835 Holtland
-          <br />
-          +49 (0) 1517 5007219
-          <br />
-          <a
-            href="mailto:info@lyniqmedia.com"
-            style={{ color: "rgba(245,249,255,0.18)", textDecoration: "none" }}
+        <div className="site-footer__bar-row">
+          <span
+            style={{
+              fontFamily: "JetBrains Mono, monospace",
+              fontSize: "10px",
+              letterSpacing: "1px",
+              lineHeight: 1.7,
+              color: "rgba(245,249,255,0.18)",
+            }}
           >
-            info@lyniqmedia.com
-          </a>
-        </span>
-        <div className="site-footer__legal-links">
-          {[
-            { text: "Impressum", href: "/impressum" },
-            { text: "Datenschutz", href: "/datenschutz" },
-            { text: "AGB", href: "/agb" },
-            { text: "Cookie-Einstellungen", href: "#cookie-settings" },
-          ].map((link) => (
-            <FooterLink key={link.text} href={link.href} variant="bottom">
-              {link.text}
-            </FooterLink>
-          ))}
+            © 2026 LYNIQ · Leon Wenke
+            <br />
+            Alte Poststraße 17a, 26835 Holtland
+            <br />
+            +49 (0) 1517 5007219
+            <br />
+            <a
+              href="mailto:info@lyniqmedia.com"
+              style={{ color: "rgba(245,249,255,0.18)", textDecoration: "none" }}
+            >
+              info@lyniqmedia.com
+            </a>
+          </span>
+          <div className="site-footer__legal-links">
+            {[
+              { text: "Impressum", href: "/impressum" },
+              { text: "Datenschutz", href: "/datenschutz" },
+              { text: "AGB", href: "/agb" },
+              { text: "Cookie-Einstellungen", href: "#cookie-settings" },
+            ].map((link) => (
+              <FooterLink key={link.text} href={link.href} variant="bottom">
+                {link.text}
+              </FooterLink>
+            ))}
+          </div>
         </div>
+        <Link
+          href="/zertifikate"
+          className="site-footer__trust"
+        >
+          <span>Zertifiziert in KI-Entwicklung</span>
+          <span className="site-footer__trust-mark">
+            <AnthropicMark height={11} />
+          </span>
+        </Link>
       </div>
     </footer>
   );
