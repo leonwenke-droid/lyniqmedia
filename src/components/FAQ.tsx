@@ -13,7 +13,7 @@ const highlights = [
   },
   {
     num: "// 02",
-    text: "MVP-Standard in unter einer Woche, DSGVO-konform mit Servern in DE.",
+    text: "Mehrere MVPs innerhalb einer Woche live — Datenschutz projektbezogen geplant.",
   },
   {
     num: "// 03",

@@ -1,4 +1,4 @@
-import HomeAnchorLink from "@/components/HomeAnchorLink";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -8,6 +8,7 @@ import PageShell from "@/components/PageShell";
 import { projectData } from "@/data/project-content";
 import {
   PROJECT_SLUGS,
+  projectLeistungen,
   relatedProjects,
   resolveProjectSlug,
 } from "@/lib/project-slugs";
@@ -191,6 +192,7 @@ export default async function ProjectPage({
 
   const mockups = projectMockups[slug];
   const relatedSlugs = relatedProjects[slug] ?? [];
+  const leistungLinks = projectLeistungen[slug] ?? [];
   const Hero = mockups?.hero;
   const Top = mockups?.top;
   const Bottom = mockups?.bottom;
@@ -265,8 +267,16 @@ export default async function ProjectPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Projekte", href: "/projekte" },
+          { label: project.name },
+        ]}
+      />
+
       <Link
-        href="/#projekte"
+        href="/projekte"
         style={{
           ...readableSection,
           fontFamily: "JetBrains Mono, monospace",
@@ -578,6 +588,48 @@ export default async function ProjectPage({
         </div>
       </div>
 
+      {leistungLinks.length > 0 && (
+        <div style={{ marginBottom: "48px", ...readableSection }}>
+          <div
+            style={{
+              fontFamily: "JetBrains Mono, monospace",
+              fontSize: "9px",
+              letterSpacing: "2px",
+              color: "rgba(0,194,203,0.5)",
+              marginBottom: "16px",
+            }}
+          >
+            {"// PASSENDE LEISTUNGEN"}
+          </div>
+          <ul
+            style={{
+              listStyle: "none",
+              padding: 0,
+              margin: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+            }}
+          >
+            {leistungLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  style={{
+                    fontFamily: "DM Sans, sans-serif",
+                    fontSize: "15px",
+                    color: "#00c2cb",
+                    textDecoration: "none",
+                  }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {relatedSlugs.length > 0 && (
         <div style={{ marginBottom: "64px", ...readableSection }}>
           <div
@@ -678,8 +730,8 @@ export default async function ProjectPage({
             Lass uns reden — erstes Gespräch kostenlos.
           </p>
         </div>
-        <HomeAnchorLink
-          sectionId="kontakt"
+        <Link
+          href="/kontakt"
           style={{
             background: "#00c2cb",
             color: "#060d18",
@@ -694,7 +746,7 @@ export default async function ProjectPage({
           }}
         >
           Projekt anfragen →
-        </HomeAnchorLink>
+        </Link>
       </div>
     </main>
     </PageShell>

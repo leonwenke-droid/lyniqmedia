@@ -16,6 +16,7 @@ const services: Service[] = servicesData.map((service) => ({
   title: service.title,
   description: service.description,
   icon: iconMap[service.icon],
+  href: service.href,
 }));
 
 export default function Services() {

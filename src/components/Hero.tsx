@@ -162,7 +162,7 @@ export default function Hero() {
         >
           {"// MVP in einer Woche"}
           <br />
-          DSGVO-konform · Server in DE
+          Datenschutzbewusst · Ostfriesland
         </motion.div>
       </div>
     </section>

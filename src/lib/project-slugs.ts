@@ -37,3 +37,47 @@ export const relatedProjects: Record<string, string[]> = {
   "abitur-lernplattformen": ["orgflow-saas"],
   "gebaeudereinigung-mvp": ["ai-agenten-kmu"],
 };
+
+/** Primary leistung pages to link from a project case study */
+export const projectLeistungen: Record<
+  string,
+  { href: string; label: string }[]
+> = {
+  "burgerstation-leer": [
+    { href: "/leistungen/web-saas", label: "Web-Apps & digitale Produkte" },
+    { href: "/leistungen/mvp-entwicklung", label: "MVP-Entwicklung" },
+    { href: "/gastronomie", label: "Gastronomie" },
+  ],
+  "ki-finanzanalyse-app": [
+    { href: "/leistungen/ki-software", label: "KI-Software für KMU" },
+  ],
+  "fahrschule-lead-system": [
+    { href: "/leistungen/automatisierung", label: "KI-Automatisierung" },
+    { href: "/leistungen/ki-software", label: "KI-Software für KMU" },
+  ],
+  "orgflow-saas": [
+    { href: "/leistungen/web-saas", label: "Web-Apps & SaaS" },
+    { href: "/leistungen/mvp-entwicklung", label: "MVP-Entwicklung" },
+  ],
+  "cabisino-gaesteliste": [
+    { href: "/leistungen/web-saas", label: "Web-Apps & digitale Produkte" },
+    { href: "/leistungen/mvp-entwicklung", label: "MVP-Entwicklung" },
+  ],
+  "abitur-lernplattformen": [
+    { href: "/leistungen/web-saas", label: "Web-Apps & SaaS" },
+    { href: "/leistungen/ki-software", label: "KI-Software für KMU" },
+  ],
+  "fussbodenheizung-website": [
+    { href: "/leistungen/web-saas", label: "Web-Apps & digitale Produkte" },
+    { href: "/leistungen/mvp-entwicklung", label: "MVP-Entwicklung" },
+  ],
+  "ai-agenten-kmu": [
+    { href: "/leistungen/automatisierung", label: "KI-Automatisierung" },
+    { href: "/leistungen/ki-software", label: "KI-Software für KMU" },
+  ],
+  "gebaeudereinigung-mvp": [
+    { href: "/leistungen/mvp-entwicklung", label: "MVP-Entwicklung" },
+    { href: "/leistungen/ki-software", label: "KI-Software für KMU" },
+    { href: "/leistungen/automatisierung", label: "KI-Automatisierung" },
+  ],
+};

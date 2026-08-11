@@ -41,7 +41,7 @@ export function NotFoundScreen() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/#projekte">
+              <Link href="/projekte">
                 <CompassIcon className="size-4" data-icon="inline-start" />
                 Projekte entdecken
               </Link>

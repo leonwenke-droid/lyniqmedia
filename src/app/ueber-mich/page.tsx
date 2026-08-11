@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 import HomeAnchorLink from "@/components/HomeAnchorLink";
 import PageShell from "@/components/PageShell";
+import { PERSON_ID, ORGANIZATION_ID, absoluteUrl } from "@/lib/seo";
 import { LINKEDIN_URL } from "@/lib/social-links";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Über mich — Leon Wenke",
   description:
-    "Leon Wenke, 19, Gründer von LYNIQ. KI-Softwareentwickler aus Ostfriesland. Digitale Produkte und KI-Lösungen für KMU.",
-  alternates: { canonical: "https://lyniqmedia.com/ueber-mich" },
+    "Leon Wenke, Gründer von LYNIQ. KI-Softwareentwickler aus Ostfriesland. Digitale Produkte und KI-Lösungen für KMU.",
+  alternates: { canonical: absoluteUrl("/ueber-mich") },
+  openGraph: {
+    url: absoluteUrl("/ueber-mich"),
+  },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Leon Wenke",
   jobTitle: "Gründer & KI-Softwareentwickler",
-  affiliation: {
-    "@type": "Organization",
-    name: "LYNIQ",
-    url: "https://lyniqmedia.com",
-  },
+  affiliation: { "@id": ORGANIZATION_ID },
   address: {
     "@type": "PostalAddress",
     streetAddress: "Alte Poststraße 17a",
@@ -31,8 +32,10 @@ const jsonLd = {
   },
   email: "info@lyniqmedia.com",
   telephone: "+4915175007219",
-  url: "https://lyniqmedia.com",
+  url: absoluteUrl("/ueber-mich"),
   sameAs: [LINKEDIN_URL],
+  founderOf: { "@id": ORGANIZATION_ID },
+  worksFor: { "@id": ORGANIZATION_ID },
   knowsAbout: [
     "Künstliche Intelligenz",
     "Softwareentwicklung",
@@ -113,7 +116,7 @@ export default function UeberMich() {
           }}
         >
           {[
-            { label: "Alter", value: "19" },
+            { label: "Rolle", value: "Founder" },
             { label: "Projekte", value: "9+" },
             { label: "MVP-Zeit", value: "1 Woche" },
             { label: "Standort", value: "Alte Poststraße 17a, Holtland" },
@@ -156,7 +159,7 @@ export default function UeberMich() {
         {[
           {
             label: "// WER ICH BIN",
-            text: "Du bekommst keinen Agentur-Account-Manager der dein Projekt delegiert. Du arbeitest direkt mit dem Entwickler — Leon Wenke, 19, Solo-Founder aus Leer in Ostfriesland. Ich entwickle individuelle KI-Software und digitale Produkte für KMU, die schnelle Ergebnisse brauchen ohne monatelange Agentur-Prozesse.",
+            text: "Du bekommst keinen Agentur-Account-Manager der dein Projekt delegiert. Du arbeitest direkt mit dem Entwickler — Leon Wenke, Solo-Founder aus Leer in Ostfriesland. Ich entwickle individuelle KI-Software und digitale Produkte für KMU, die schnelle Ergebnisse brauchen ohne monatelange Agentur-Prozesse.",
             note: "Zertifiziert von Anthropic in KI-Entwicklung.",
           },
           {
@@ -300,7 +303,7 @@ export default function UeberMich() {
             Kontakt aufnehmen →
           </HomeAnchorLink>
           <Link
-            href="/#projekte"
+            href="/projekte"
             style={{
               border: "0.5px solid rgba(245,249,255,0.15)",
               color: "rgba(245,249,255,0.6)",

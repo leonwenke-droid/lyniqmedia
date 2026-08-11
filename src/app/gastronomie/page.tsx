@@ -11,38 +11,31 @@ export const metadata: Metadata = {
   description:
     "Individuelle Restaurant-Website mit Online-Bestellsystem, digitaler Speisekarte und Kassensystem-Integration für Gastronomen in Ostfriesland. Kein Lieferando, keine Provisionen. Entwickelt von LYNIQ.",
   alternates: { canonical: "https://lyniqmedia.com/gastronomie" },
+  openGraph: { url: "https://lyniqmedia.com/gastronomie" },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
-      "@id": "https://lyniqmedia.com/#business",
-      name: "LYNIQ",
-      url: "https://lyniqmedia.com",
-      areaServed: {
-        "@type": "AdministrativeArea",
-        name: "Ostfriesland, Niedersachsen",
-      },
-    },
-    {
       "@type": "Service",
+      "@id": "https://lyniqmedia.com/gastronomie#service",
       name: "Restaurant Website & Online-Bestellsystem",
       serviceType: "Webentwicklung für Gastronomie",
-      provider: { "@id": "https://lyniqmedia.com/#business" },
+      provider: { "@id": "https://lyniqmedia.com/#organization" },
       areaServed: [
         { "@type": "AdministrativeArea", name: "Ostfriesland" },
         { "@type": "AdministrativeArea", name: "Niedersachsen" },
       ],
       description:
-        "Individuelle Restaurant-Website mit digitaler Speisekarte, eigenem Online-Bestellsystem und optionaler Kassensystem-Integration. Keine Lieferando-Provisionen, DSGVO-konform.",
+        "Individuelle Restaurant-Website mit digitaler Speisekarte, eigenem Online-Bestellsystem und optionaler Kassensystem-Integration. Keine Lieferando-Provisionen, volle Kontrolle über Menü und Preise.",
       offers: {
         "@type": "Offer",
         priceCurrency: "EUR",
         price: "799",
         description: "Website ab 799€ Setup, Bestellsystem inklusive",
       },
+      url: "https://lyniqmedia.com/gastronomie",
     },
   ],
 };
@@ -67,7 +60,7 @@ const solutions = [
   "Digitale Speisekarte die Google indexiert und auf allen Geräten funktioniert",
   "Eigenes Bestellsystem ohne Provision pro Bestellung",
   "SumUp-Kassenintegration optional — Bestellungen direkt ins Kassensystem",
-  "DSGVO-konform, Server in Deutschland, volle Kontrolle über Daten und Preise",
+  "Volle Kontrolle über Daten und Preise — Datenschutz projektbezogen",
 ];
 
 const faqs = [
@@ -334,8 +327,35 @@ export default function GastronomiePage() {
                 textDecoration: "none",
               }}
             >
-              Projekt ansehen →
+              Case Study Burgerstation Leer
             </Link>
+            <div style={{ marginTop: 16 }}>
+              <Link
+                href="/leistungen/automatisierung"
+                style={{
+                  fontFamily: "JetBrains Mono, monospace",
+                  fontSize: "11px",
+                  letterSpacing: "2px",
+                  color: "rgba(0,194,203,0.75)",
+                  textDecoration: "none",
+                  marginRight: 20,
+                }}
+              >
+                KI-Automatisierung
+              </Link>
+              <Link
+                href="/blog/ki-automatisierung-gastronomie-ostfriesland"
+                style={{
+                  fontFamily: "JetBrains Mono, monospace",
+                  fontSize: "11px",
+                  letterSpacing: "2px",
+                  color: "rgba(0,194,203,0.75)",
+                  textDecoration: "none",
+                }}
+              >
+                Blog: KI in der Gastronomie
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -358,8 +378,8 @@ export default function GastronomiePage() {
               Website ab 799€ · Bestellsystem inklusive · keine monatlichen
               Provisionen
             </p>
-            <HomeAnchorLink
-              sectionId="kontakt"
+            <Link
+              href="/kontakt"
               style={{
                 background: "#00c2cb",
                 color: "#060d18",
@@ -374,7 +394,7 @@ export default function GastronomiePage() {
               }}
             >
               Angebot anfragen →
-            </HomeAnchorLink>
+            </Link>
           </div>
         </section>
 

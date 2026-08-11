@@ -1,13 +1,23 @@
 import PageShell from "@/components/PageShell";
+import { getPostBySlug } from "@/lib/blog";
+import { absoluteUrl } from "@/lib/seo";
 import { LINKEDIN_URL } from "@/lib/social-links";
 import type { Metadata } from "next";
 import WebsiteKundenVerlierenArticle from "./WebsiteKundenVerlierenArticle";
 
+const SLUG = "website-kunden-verlieren-kmu";
+const post = getPostBySlug(SLUG);
+
+/** SEO title can stay punchy; body/list source of truth is MDX frontmatter */
 const TITLE = "Website kostet Kunden? 5 Anzeichen für KMU | LYNIQ";
 const DESCRIPTION =
+  post?.description ??
   "5 Anzeichen, dass Ihre Website Kunden kostet – typische KMU-Probleme in Ostfriesland und konkrete Fixes für Kontakt & Erreichbarkeit.";
-const URL = "https://lyniqmedia.com/blog/website-kunden-verlieren-kmu";
-const DATE = "2026-07-23";
+const URL = absoluteUrl(`/blog/${SLUG}`);
+const DATE = post?.date ?? "2026-07-23";
+const HEADLINE =
+  post?.title ??
+  "5 Anzeichen, dass Ihre Website Kunden kostet – und wie KMU in Ostfriesland das beheben";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -26,8 +36,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline:
-    "5 Anzeichen, dass Ihre Website Kunden kostet – und wie KMU in Ostfriesland das beheben",
+  headline: HEADLINE,
   description: DESCRIPTION,
   datePublished: DATE,
   author: {
@@ -42,8 +51,7 @@ const jsonLd = {
     url: "https://lyniqmedia.com",
   },
   mainEntityOfPage: URL,
-  keywords:
-    "Website KMU, Kunden verlieren, Ostfriesland, Kontaktformular, tel-Link, Erreichbarkeit",
+  keywords: (post?.tags ?? []).join(", "),
 };
 
 export default function WebsiteKundenVerlierenKmuPage() {

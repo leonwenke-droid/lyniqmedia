@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Projekt anfragen bei LYNIQ — kostenloses Erstgespräch für Websites, MVPs und KI-Integrationen für KMU.",
   alternates: { canonical: "https://lyniqmedia.com/kontakt" },
+  openGraph: { url: "https://lyniqmedia.com/kontakt" },
   robots: { index: true, follow: true },
 };
 

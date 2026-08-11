@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   Carousel,
@@ -16,6 +17,7 @@ export interface Service {
   title: string;
   description: string;
   icon: LucideIcon;
+  href?: string;
 }
 
 const SERVICE_IDS = [
@@ -229,22 +231,25 @@ function getIllustration(id: string, suffix: string) {
 function ServiceCard({
   service,
   slideIndex,
+  isClone = false,
 }: {
   service: Service;
   slideIndex: number;
+  isClone?: boolean;
 }) {
   const serviceId = resolveServiceId(service.number, slideIndex);
   const illustrationKey = `${service.number}-${slideIndex}`;
   const [hovered, setHovered] = useState(false);
 
-  return (
-    <div className="relative h-full w-full">
+  const cardInner = (
+    <>
       <motion.div
         className="absolute top-0 right-0 left-0 h-px bg-cyan-400"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: hovered ? 1 : 0 }}
         style={{ transformOrigin: "left" }}
         transition={{ duration: 0.4 }}
+        aria-hidden="true"
       />
 
       <div
@@ -257,7 +262,7 @@ function ServiceCard({
           minHeight: "480px",
           height: "100%",
           transition: "background 0.3s, border-color 0.3s",
-          cursor: "default",
+          cursor: service.href ? "pointer" : "default",
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -352,6 +357,26 @@ function ServiceCard({
           </p>
         </div>
       </div>
+    </>
+  );
+
+  return (
+    <div
+      className="relative h-full w-full"
+      aria-hidden={isClone ? true : undefined}
+      {...(isClone ? { role: "presentation" } : {})}
+    >
+      {service.href && !isClone ? (
+        <Link
+          href={service.href}
+          className="relative block h-full w-full"
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          {cardInner}
+        </Link>
+      ) : (
+        <div className="relative h-full w-full">{cardInner}</div>
+      )}
     </div>
   );
 }
@@ -365,14 +390,21 @@ export function ServiceCarousel({ services }: { services: Service[] }) {
   return (
     <Carousel opts={{ align: "start", loop: true }} className="w-full">
       <CarouselContent className="py-2">
-        {slides.map((service, index) => (
-          <CarouselItem
-            key={`${service.number}-${index}`}
-            className="flex py-2 sm:basis-1/2 lg:basis-1/3"
-          >
-            <ServiceCard service={service} slideIndex={index} />
-          </CarouselItem>
-        ))}
+        {slides.map((service, index) => {
+          const isClone = index >= services.length;
+          return (
+            <CarouselItem
+              key={`${service.number}-${index}`}
+              className="flex py-2 sm:basis-1/2 lg:basis-1/3"
+            >
+              <ServiceCard
+                service={service}
+                slideIndex={index}
+                isClone={isClone}
+              />
+            </CarouselItem>
+          );
+        })}
       </CarouselContent>
       <CarouselPrevious className="border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20" />
       <CarouselNext className="border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20" />

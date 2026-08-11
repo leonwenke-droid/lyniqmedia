@@ -84,7 +84,7 @@ export default async function Image() {
             marginBottom: "48px",
           }}
         >
-          MVP in einer Woche · DSGVO-konform · Server in Deutschland
+          MVP in einer Woche · Datenschutzbewusst · Ostfriesland
         </div>
 
         <div style={{ display: "flex", gap: "12px" }}>

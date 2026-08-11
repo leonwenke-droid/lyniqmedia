@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import StatCard from "@/components/StatCard";
 import BottomCta from "@/components/BottomCta";
 import Contact from "@/components/Contact";
@@ -12,6 +13,15 @@ import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
 import Services from "@/components/Services";
 import { faqs } from "@/lib/faq-data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "LYNIQ — KI-Software & Digitale Produkte für KMU",
+  description:
+    "KI-Software, individuelle MVPs und Automatisierung für KMU in Deutschland. Entwickelt von Leon Wenke aus Leer/Ostfriesland — deutschlandweit.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const faqPageLd = {
   "@context": "https://schema.org",
@@ -44,21 +54,21 @@ export default function Home() {
                   num: "9+",
                   sub: "Projekte gebaut",
                   tag: "// 001",
-                  desc: "Von MVP bis SaaS — jedes Projekt live shipped",
+                  desc: "Von MVP bis SaaS — mit Case Studies belegt",
                   fill: 90,
                 },
                 {
                   num: "1W",
                   sub: "MVP-Lieferzeit",
                   tag: "// 002",
-                  desc: "3–5× schneller als klassische Agenturen",
+                  desc: "Mehrere Projekte von Idee bis Deployment in einer Woche",
                   fill: 100,
                 },
                 {
-                  num: "100%",
-                  sub: "DSGVO-konform",
+                  num: "DE",
+                  sub: "Datenschutz-Fokus",
                   tag: "// 003",
-                  desc: "Server in Deutschland, AVV mit allen KI-Diensten",
+                  desc: "Hosting & AVV projektbezogen — keine pauschalen Garantien",
                   fill: 100,
                 },
               ].map((stat, i) => (

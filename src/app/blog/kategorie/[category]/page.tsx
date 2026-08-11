@@ -32,7 +32,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://lyniqmedia.com/blog/kategorie/${category}`,
     },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: true },
   };
 }
 

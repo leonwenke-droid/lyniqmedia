@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, JetBrains_Mono, Sora } from "next/font/google";
-import { LINKEDIN_URL } from "@/lib/social-links";
 import CookieBanner from "@/components/CookieBanner";
 import GlobalBackground from "@/components/GlobalBackground";
 import SkipToMain from "@/components/SkipToMain";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import HashScrollHandler from "@/components/HashScrollHandler";
 import WebsiteBot from "@/components/WebsiteBot";
+import {
+  jsonLdGraph,
+  jsonLdScript,
+  organizationSchema,
+  personSchema,
+  websiteSchema,
+} from "@/lib/schema";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -44,7 +50,7 @@ export const metadata: Metadata = {
     template: "%s | LYNIQ",
   },
   description:
-    "KI-Software, individuelle MVPs und Automatisierung für KMU in Deutschland. DSGVO-konform, in einer Woche live, direkt entwickelt von Leon Wenke aus Leer.",
+    "KI-Software, individuelle MVPs und Automatisierung für KMU in Deutschland. Datenschutzbewusst entwickelt von Leon Wenke aus Leer/Ostfriesland — deutschlandweit.",
   keywords: [
     "KI Software Agentur Deutschland",
     "Künstliche Intelligenz KMU",
@@ -76,11 +82,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "de_DE",
-    url: "https://lyniqmedia.com",
     siteName: "LYNIQ",
     title: "LYNIQ — KI-Software für KMU",
     description:
-      "Individuelle KI-Software, MVPs und Automatisierung für KMU. DSGVO-konform. MVP in einer Woche.",
+      "Individuelle KI-Software, MVPs und Automatisierung für KMU. MVP in einer Woche möglich — siehe Case Studies.",
     images: [
       {
         url: "/opengraph-image",
@@ -102,93 +107,13 @@ export const metadata: Metadata = {
     description: "Individuelle KI-Software, MVPs und Automatisierung für KMU.",
     images: ["/og-image.png"],
   },
-  alternates: {
-    canonical: "https://lyniqmedia.com",
-  },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LocalBusiness",
-      "@id": "https://lyniqmedia.com/#business",
-      name: "LYNIQ",
-      url: "https://lyniqmedia.com",
-      logo: "https://lyniqmedia.com/brand/lyniq-mark.svg",
-      description:
-        "KI-Software, MVPs und Automatisierung für KMU. Für KI-Dienste (OpenAI, Anthropic) bestehen Auftragsverarbeitungsverträge und Standardvertragsklauseln gemäß Art. 46 Abs. 2 lit. c DSGVO.",
-      founder: {
-        "@type": "Person",
-        name: "Leon Wenke",
-        jobTitle: "Gründer & KI-Softwareentwickler",
-        url: LINKEDIN_URL,
-        sameAs: [LINKEDIN_URL],
-      },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Alte Poststraße 17a",
-        addressLocality: "Holtland",
-        addressRegion: "Niedersachsen",
-        postalCode: "26835",
-        addressCountry: "DE",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 53.2536,
-        longitude: 7.2844,
-      },
-      areaServed: {
-        "@type": "Country",
-        name: "Deutschland",
-      },
-      telephone: "+49 (0) 1517 5007219",
-      email: "info@lyniqmedia.com",
-      priceRange: "€€",
-      openingHours: "Mo-Fr 09:00-18:00",
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://lyniqmedia.com/#website",
-      url: "https://lyniqmedia.com",
-      name: "LYNIQ",
-      description: "KI-Software & digitale Produkte für KMU",
-      publisher: { "@id": "https://lyniqmedia.com/#business" },
-      inLanguage: "de-DE",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lyniqmedia.com/#ki-software",
-      name: "KI-Software Entwicklung",
-      serviceType: "Künstliche Intelligenz Softwareentwicklung",
-      provider: { "@id": "https://lyniqmedia.com/#business" },
-      areaServed: "DE",
-      description:
-        "Individuelle Softwarelösungen mit KI-Integration. Dashboards, Analyse-Tools, automatisierte Systeme. MVP in unter einer Woche.",
-      offers: { "@type": "Offer", priceCurrency: "EUR", price: "Auf Anfrage" },
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lyniqmedia.com/#automatisierung",
-      name: "Prozess-Automatisierung",
-      serviceType: "Workflow-Automatisierung für KMU",
-      provider: { "@id": "https://lyniqmedia.com/#business" },
-      areaServed: "DE",
-      description:
-        "Automatisierung manueller Prozesse. Workflow-Integrationen, Voice Agents, WhatsApp-Automatisierung.",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lyniqmedia.com/#webentwicklung",
-      name: "Webentwicklung & Digitale Produkte",
-      serviceType: "Webentwicklung",
-      provider: { "@id": "https://lyniqmedia.com/#business" },
-      areaServed: "DE",
-      description:
-        "Von der Unternehmenswebsite bis zum SaaS-Produkt. Bestellsysteme, Buchungsplattformen, MVPs.",
-    },
-  ],
-};
+const jsonLd = jsonLdGraph([
+  organizationSchema(),
+  personSchema(),
+  websiteSchema(),
+]);
 
 export default function RootLayout({
   children,
@@ -204,7 +129,7 @@ export default function RootLayout({
         <SkipToMain />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
         />
         <GlobalBackground />
         <HashScrollHandler />

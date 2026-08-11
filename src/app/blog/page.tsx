@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "KI-Praxis, lokale Digitalisierung und ehrliche Einblicke aus der Arbeit mit KMU — Artikel von LYNIQ Media.",
   alternates: { canonical: "https://lyniqmedia.com/blog" },
+  openGraph: { url: "https://lyniqmedia.com/blog" },
   robots: { index: true, follow: true },
 };
 

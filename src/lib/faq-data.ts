@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "Wie schnell kann ein MVP entwickelt werden?",
-    a: "In der Regel unter einer Woche — das ist 3-5x schneller als klassische Agenturen, ohne Qualitätsverlust.",
+    a: "Oft innerhalb einer Woche. Mehrere LYNIQ-Projekte wurden von Idee bis Deployment in diesem Zeitrahmen umgesetzt — der konkrete Scope entscheidet.",
   },
   {
     q: "Für welche Unternehmen ist LYNIQ geeignet?",

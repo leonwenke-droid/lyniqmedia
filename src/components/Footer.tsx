@@ -4,11 +4,7 @@ import AnthropicMark from "@/components/AnthropicMark";
 import LyniqMark from "@/components/LyniqMark";
 import { CONSENT_KEY } from "@/lib/consent";
 import { LINKEDIN_URL } from "@/lib/social-links";
-import {
-  contactHref,
-  navigateToContact,
-  navigateToHomeSection,
-} from "@/lib/scroll-to-section";
+import { navigateToHomeSection } from "@/lib/scroll-to-section";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -36,10 +32,10 @@ const menuItems = [
   {
     title: "Leistungen",
     links: [
-      { text: "KI-Software", href: "/#services" },
-      { text: "Web & Digitale Produkte", href: "/#services" },
-      { text: "Automatisierung", href: "/#services" },
-      { text: "MVPs & Prototypen", href: "/#services" },
+      { text: "KI-Software", href: "/leistungen/ki-software" },
+      { text: "Web & Digitale Produkte", href: "/leistungen/web-saas" },
+      { text: "Automatisierung", href: "/leistungen/automatisierung" },
+      { text: "MVPs & Prototypen", href: "/leistungen/mvp-entwicklung" },
     ],
   },
   {
@@ -49,7 +45,7 @@ const menuItems = [
       { text: "Burgerstation Leer", href: "/projekte/burgerstation-leer" },
       { text: "KI-Finanzanalyse", href: "/projekte/ki-finanzanalyse-app" },
       { text: "Fahrschule Lead-System", href: "/projekte/fahrschule-lead-system" },
-      { text: "Alle Projekte", href: "/#projekte" },
+      { text: "Alle Projekte", href: "/projekte" },
     ],
   },
   {
@@ -134,18 +130,14 @@ function FooterLink({
 
   if (href === "/kontakt") {
     return (
-      <a
-        href={contactHref(pathname)}
+      <Link
+        href="/kontakt"
         style={style}
         onMouseEnter={hoverIn}
         onMouseLeave={hoverOut}
-        onClick={(e) => {
-          e.preventDefault();
-          navigateToContact(pathname, router);
-        }}
       >
         {children}
-      </a>
+      </Link>
     );
   }
 
@@ -222,8 +214,8 @@ export default function Footer() {
               marginBottom: "20px",
             }}
           >
-            KI-Software & digitale Produkte für den Mittelstand. MVP in einer
-            Woche. DSGVO-konform.
+            KI-Software & digitale Produkte für den Mittelstand. Mehrere MVPs
+            innerhalb einer Woche live — datenschutzbewusst entwickelt.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             <a

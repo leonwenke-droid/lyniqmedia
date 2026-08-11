@@ -17,20 +17,34 @@ export default function StatCard({
   stat: Stat;
   index: number;
 }) {
-  const [displayed, setDisplayed] = useState("0");
-  const [barWidth, setBarWidth] = useState(0);
+  // SSR + hydration: real semantic value (never "0" as initial HTML)
+  const [displayed, setDisplayed] = useState(stat.num);
+  const [barWidth, setBarWidth] = useState(stat.fill);
   const ref = useRef<HTMLDivElement>(null);
   const triggered = useRef(false);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) return;
+
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !triggered.current) {
           triggered.current = true;
           timer = setTimeout(() => {
-            animateCount(stat.num, setDisplayed);
-            setBarWidth(stat.fill);
+            const endNum = parseInt(stat.num, 10);
+            if (!Number.isNaN(endNum)) {
+              setDisplayed("0");
+            }
+            setBarWidth(0);
+            requestAnimationFrame(() => {
+              animateCount(stat.num, setDisplayed);
+              setBarWidth(stat.fill);
+            });
           }, index * 150);
         }
       },
@@ -44,9 +58,9 @@ export default function StatCard({
   }, [stat, index]);
 
   function animateCount(target: string, set: (v: string) => void) {
-    const endNum = parseInt(target);
+    const endNum = parseInt(target, 10);
     const suffix = target.replace(/[0-9]/g, "");
-    if (isNaN(endNum)) {
+    if (Number.isNaN(endNum)) {
       setTimeout(() => set(target), 700);
       return;
     }

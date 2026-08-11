@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `Tag: ${label}`,
     description: `Blog-Artikel zum Thema ${label} — LYNIQ Media.`,
     alternates: { canonical: `https://lyniqmedia.com/blog/tag/${tag}` },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: true },
   };
 }
 

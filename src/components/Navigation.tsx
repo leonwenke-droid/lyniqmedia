@@ -3,23 +3,20 @@
 import LyniqMark from "./LyniqMark";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { trackGaEvent } from "@/lib/analytics";
-import { navigateToHomeSection } from "@/lib/scroll-to-section";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/", anchor: false },
-  { label: "Services", href: "services", anchor: true },
-  { label: "Projekte", href: "projekte", anchor: true },
-  { label: "Blog", href: "/blog", anchor: false },
-  { label: "Kontakt", href: "kontakt", anchor: true },
+  { label: "Home", href: "/" },
+  { label: "Leistungen", href: "/leistungen" },
+  { label: "Projekte", href: "/projekte" },
+  { label: "Blog", href: "/blog" },
+  { label: "Über LYNIQ", href: "/ueber-mich" },
+  { label: "Kontakt", href: "/kontakt" },
 ] as const;
 
 export default function Navigation() {
-  const pathname = usePathname();
-  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,17 +36,12 @@ export default function Navigation() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const goToSection = (id: string) => {
-    navigateToHomeSection(id, pathname, router);
-    closeMenu();
-  };
-
   const handleProjektStarten = () => {
     trackGaEvent("cta_click", {
       event_category: "engagement",
       event_label: "nav_projekt_starten",
     });
-    goToSection("kontakt");
+    closeMenu();
   };
 
   return (
@@ -97,33 +89,20 @@ export default function Navigation() {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex"
           aria-label="Hauptnavigation"
         >
-          {NAV_LINKS.map(({ label, href, anchor }) =>
-            anchor ? (
-              <button
-                key={label}
-                type="button"
-                onClick={() => goToSection(href)}
-                className="nav-link"
-                style={{ background: "none", border: "none", cursor: "pointer" }}
-              >
-                {label}
-              </button>
-            ) : (
-              <Link key={label} href={href} className="nav-link" onClick={closeMenu}>
-                {label}
-              </Link>
-            ),
-          )}
+          {NAV_LINKS.map(({ label, href }) => (
+            <Link key={label} href={href} className="nav-link" onClick={closeMenu}>
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        <button
-          type="button"
+        <Link
+          href="/kontakt"
           onClick={handleProjektStarten}
           className="nav-cta hidden md:inline-flex"
-          style={{ background: "none", border: "none", cursor: "pointer" }}
         >
           {"// Projekt starten →"}
-        </button>
+        </Link>
 
         <LiquidGlassButton
           type="button"
@@ -145,36 +124,23 @@ export default function Navigation() {
           className="nav-mobile-panel md:hidden"
           aria-label="Mobile Navigation"
         >
-          {NAV_LINKS.map(({ label, href, anchor }) =>
-            anchor ? (
-              <button
-                key={label}
-                type="button"
-                onClick={() => goToSection(href)}
-                className="nav-mobile-link"
-                style={{ background: "none", border: "none", cursor: "pointer" }}
-              >
-                {label}
-              </button>
-            ) : (
-              <Link
-                key={label}
-                href={href}
-                className="nav-mobile-link"
-                onClick={closeMenu}
-              >
-                {label}
-              </Link>
-            ),
-          )}
-          <button
-            type="button"
+          {NAV_LINKS.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              className="nav-mobile-link"
+              onClick={closeMenu}
+            >
+              {label}
+            </Link>
+          ))}
+          <Link
+            href="/kontakt"
             onClick={handleProjektStarten}
             className="nav-mobile-cta"
-            style={{ background: "none", border: "none", cursor: "pointer" }}
           >
             {"// Projekt starten →"}
-          </button>
+          </Link>
         </nav>
       ) : null}
     </header>

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Anthropic Certificates of Completion von Leon Wenke — Claude API, Claude Code, MCP, Claude 101, AI Fluency.",
   alternates: { canonical: "https://lyniqmedia.com/zertifikate" },
+  openGraph: { url: "https://lyniqmedia.com/zertifikate" },
 };
 
 export default function ZertifikatePage() {

@@ -872,6 +872,7 @@ main {
   text-transform: uppercase;
   text-align: center;
   color: #00c2cb;
+  text-decoration: none;
 }
 
 .nav-link {
@@ -912,6 +913,7 @@ main {
   text-transform: uppercase;
   color: #00c2cb;
   cursor: pointer;
+  text-decoration: none;
   transition: opacity 0.3s ease;
 }
 

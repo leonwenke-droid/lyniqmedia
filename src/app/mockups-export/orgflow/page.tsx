@@ -7,6 +7,12 @@ import {
   OrgFlowSchichtenMockup,
 } from "@/components/mockups/OrgFlowMockups";
 import NoSSRWrapper from "@/components/NoSSRWrapper";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "OrgFlow Mockup Export",
+  robots: { index: false, follow: false },
+};
 
 const EXPORTS = [
   { id: "dashboard", Mockup: OrgFlowDashboardMockup, height: 580 },

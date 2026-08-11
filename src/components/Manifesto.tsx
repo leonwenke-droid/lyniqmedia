@@ -99,7 +99,7 @@ export default function Manifesto() {
               {
                 num: "// 02",
                 title: "MVP in einer Woche.",
-                body: "Nicht als Versprechen — als Standard. 3–5× schneller als klassische Agenturen, ohne Qualitätsverlust.",
+                body: "Mehrere Projekte wurden innerhalb einer Woche von Idee bis Deployment umgesetzt — belegt in den Case Studies.",
               },
               {
                 num: "// 03",
