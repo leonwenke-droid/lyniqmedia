@@ -1,6 +1,7 @@
 import { getAllPosts } from "@/lib/blog";
 import { PROJECT_SLUGS } from "@/lib/project-slugs";
 import { SITE_URL } from "@/lib/seo";
+import { wissenArticles } from "@/data/wissen-content";
 import { MetadataRoute } from "next";
 
 /** Absolute sitemap URL — always a single expression, trimmed, no stray whitespace. */
@@ -50,6 +51,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("projekte", { changeFrequency: "weekly", priority: 0.85 }),
     ...PROJECT_SLUGS.map((slug) =>
       entry(`projekte/${slug}`, {
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }),
+    ),
+    entry("wissen", { changeFrequency: "weekly", priority: 0.75 }),
+    ...wissenArticles.map((article) =>
+      entry(article.href.replace(/^\//, ""), {
+        lastModified: new Date(article.datePublished),
         changeFrequency: "monthly",
         priority: 0.7,
       }),

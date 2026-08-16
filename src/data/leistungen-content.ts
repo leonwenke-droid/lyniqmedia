@@ -207,6 +207,14 @@ export const leistungenPages: Record<LeistungSlug, LeistungPage> = {
     relatedLeistungen: ["ki-software", "mvp-entwicklung", "web-saas"],
     relatedBlog: [
       {
+        href: "/wissen/ki-automatisierung-kosten",
+        label: "Was kostet KI-Automatisierung?",
+      },
+      {
+        href: "/wissen/ki-automatisierung-beispiele",
+        label: "KI-Automatisierung: konkrete Beispiele",
+      },
+      {
         href: "/blog/ki-automatisierung-gastronomie-ostfriesland",
         label: "KI-Automatisierung Gastronomie Ostfriesland",
       },

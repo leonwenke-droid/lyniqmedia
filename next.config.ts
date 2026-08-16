@@ -30,7 +30,14 @@ const nextConfig: NextConfig = {
   compress: true,
   pageExtensions: ["ts", "tsx", "mdx"],
   async redirects() {
-    return projectRedirects;
+    return [
+      ...projectRedirects,
+      {
+        source: "/ueber-uns",
+        destination: "/ueber-mich",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     // CSP breaks Spline + Next dev HMR locally — apply only in production.

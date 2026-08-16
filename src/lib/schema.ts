@@ -164,6 +164,39 @@ export function creativeWorkSchema({
   };
 }
 
+export function articleSchema({
+  path,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  articleType = "Article",
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  articleType?: "Article" | "TechArticle";
+}) {
+  return {
+    "@type": articleType,
+    "@id": `${absoluteUrl(path)}#article`,
+    headline,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+    },
+    datePublished,
+    dateModified: dateModified ?? datePublished,
+    inLanguage: "de-DE",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
 export function jsonLdGraph(nodes: Record<string, unknown>[]) {
   return {
     "@context": "https://schema.org",

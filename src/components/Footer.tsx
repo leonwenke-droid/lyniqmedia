@@ -52,6 +52,7 @@ const menuItems = [
     title: "Unternehmen",
     links: [
       { text: "Über mich", href: "/ueber-mich" },
+      { text: "Wissen", href: "/wissen" },
       { text: "Blog", href: "/blog" },
       { text: "Visitenkarte", href: "/visitenkarte" },
       { text: "Kontakt", href: "/kontakt" },
