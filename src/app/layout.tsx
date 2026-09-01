@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, JetBrains_Mono, Sora } from "next/font/google";
 import CookieBanner from "@/components/CookieBanner";
+import TransitionNotice from "@/components/TransitionNotice";
 import GlobalBackground from "@/components/GlobalBackground";
 import SkipToMain from "@/components/SkipToMain";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -134,6 +135,7 @@ export default function RootLayout({
         <GlobalBackground />
         <HashScrollHandler />
         {children}
+        <TransitionNotice />
         <WebsiteBot />
         <CookieBanner />
         <GoogleAnalytics />
