@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 function FloatingPaths({ position }: { position: number }) {
@@ -57,12 +58,15 @@ function FloatingPaths({ position }: { position: number }) {
 }
 
 export default function GlobalBackground() {
+  const pathname = usePathname();
+  const hidden = pathname === "/visitenkarte";
   const [isSafari, setIsSafari] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const isActiveRef = useRef(false);
   const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (hidden) return;
     setIsSafari(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
 
     document.body.style.setProperty(
@@ -81,9 +85,10 @@ export default function GlobalBackground() {
     document.body.style.setProperty("--pointer-color", "0, 194, 203");
     document.body.style.setProperty("--size", "60%");
     document.body.style.setProperty("--blending-value", "screen");
-  }, []);
+  }, [hidden]);
 
   useEffect(() => {
+    if (hidden) return;
     const handleMouseMove = (e: MouseEvent) => {
       const glow = glowRef.current;
       if (glow) {
@@ -101,7 +106,9 @@ export default function GlobalBackground() {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  }, []);
+  }, [hidden]);
+
+  if (hidden) return null;
 
   return (
     <>

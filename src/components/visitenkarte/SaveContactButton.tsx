@@ -1,8 +1,7 @@
 "use client";
 
+import { EMAIL, PHONE_HREF } from "@/components/visitenkarte/contact";
 import { trackGaEvent } from "@/lib/analytics";
-import { LINKEDIN_URL } from "@/lib/social-links";
-import { UserPlus } from "lucide-react";
 import { useState } from "react";
 
 export default function SaveContactButton() {
@@ -15,13 +14,8 @@ export default function SaveContactButton() {
       "N:Wenke;Leon;;;",
       "FN:Leon Wenke",
       "ORG:LYNIQ",
-      "TITLE:Gründer · LYNIQ",
-      "TEL;TYPE=CELL:+4915175007219",
-      "EMAIL:info@lyniqmedia.com",
-      "URL:https://lyniqmedia.com",
-      `X-SOCIALPROFILE;type=linkedin:${LINKEDIN_URL}`,
-      "ADR;TYPE=WORK:;;Alte Poststraße 17a;Holtland;;26835;DE",
-      "NOTE:KI-Software & digitale Produkte für den Mittelstand. MVP in 1 Woche.",
+      `TEL;TYPE=CELL:${PHONE_HREF.replace("tel:", "")}`,
+      `EMAIL:${EMAIL}`,
       "END:VCARD",
     ].join("\n");
     const blob = new Blob([vcard], { type: "text/vcard" });
@@ -43,28 +37,23 @@ export default function SaveContactButton() {
     <button
       type="button"
       onClick={handleSave}
+      className="vcard-save"
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "8px",
         width: "100%",
-        padding: "15px",
-        background: saved ? "rgba(34,197,94,0.8)" : "#00c2cb",
-        color: "#060d18",
-        border: "none",
-        borderRadius: "12px",
-        fontFamily: "var(--font-sora), Sora, sans-serif",
-        fontSize: "14px",
-        fontWeight: 600,
-        letterSpacing: "0.5px",
+        marginTop: "1.5rem",
+        padding: 12,
+        background: "transparent",
+        border: "0.5px solid rgba(255,255,255,0.25)",
+        borderRadius: 8,
+        color: "#E7ECF3",
+        fontSize: 14,
+        fontFamily: "inherit",
+        fontWeight: 400,
         cursor: "pointer",
-        marginBottom: "8px",
-        transition: "background 0.3s",
+        transition: "border-color 0.2s ease, color 0.2s ease",
       }}
     >
-      <UserPlus size={18} />
-      {saved ? "Kontakt gespeichert ✓" : "Kontakt speichern"}
+      {saved ? "Kontakt gespeichert" : "Kontakt speichern"}
     </button>
   );
 }
