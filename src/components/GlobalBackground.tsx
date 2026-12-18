@@ -59,7 +59,7 @@ function FloatingPaths({ position }: { position: number }) {
 
 export default function GlobalBackground() {
   const pathname = usePathname();
-  const hidden = pathname === "/visitenkarte";
+  const hidden = pathname === "/visitenkarte" || pathname === "/";
   const [isSafari, setIsSafari] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const isActiveRef = useRef(false);

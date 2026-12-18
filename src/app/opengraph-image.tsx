@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "LYNIQ — KI-Software für den Mittelstand";
+export const alt = "LYNIQ — AI Venture Studio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,7 +72,7 @@ export default async function Image() {
             maxWidth: "800px",
           }}
         >
-          KI-Software für den Mittelstand.
+          AI Venture Studio.
         </div>
 
         <div
@@ -81,31 +81,9 @@ export default async function Image() {
             fontSize: "22px",
             fontWeight: "300",
             color: "rgba(245,249,255,0.5)",
-            marginBottom: "48px",
-          }}
+            }}
         >
-          MVP in einer Woche · Datenschutzbewusst · Ostfriesland
-        </div>
-
-        <div style={{ display: "flex", gap: "12px" }}>
-          {["KI-Software", "Web & Apps", "Automatisierung", "MVPs"].map(
-            (tag) => (
-              <div
-                key={tag}
-                style={{
-                  fontFamily: "monospace",
-                  fontSize: "13px",
-                  color: "rgba(0,194,203,0.7)",
-                  border: "1px solid rgba(0,194,203,0.2)",
-                  borderRadius: "4px",
-                  padding: "6px 14px",
-                  display: "flex",
-                }}
-              >
-                {tag}
-              </div>
-            ),
-          )}
+          Eigene, KI-native Unternehmen · Ostfriesland
         </div>
 
         <div
