@@ -1,104 +1,113 @@
 import type { Metadata } from "next";
-import StatCard from "@/components/StatCard";
-import BottomCta from "@/components/BottomCta";
-import Contact from "@/components/Contact";
-import FAQ from "@/components/FAQ";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import Manifesto from "@/components/Manifesto";
-import Navigation from "@/components/Navigation";
-import Pricing from "@/components/Pricing";
-import Process from "@/components/Process";
-import Projects from "@/components/Projects";
-import Reveal from "@/components/Reveal";
-import Services from "@/components/Services";
-import { faqs } from "@/lib/faq-data";
+import LyniqLockup from "@/components/LyniqLockup";
+import MinimalFooter from "@/components/MinimalFooter";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "LYNIQ — KI-Software & Digitale Produkte für KMU",
+  title: "LYNIQ — AI Venture Studio aus Ostfriesland",
   description:
-    "KI-Software, individuelle MVPs und Automatisierung für KMU in Deutschland. Entwickelt von Leon Wenke aus Leer/Ostfriesland — deutschlandweit.",
+    "LYNIQ wird zum AI Venture Studio: Wir bauen eigene, KI-native Unternehmen für echte Probleme im Mittelstand.",
   path: "/",
   absoluteTitle: true,
 });
 
-const faqPageLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.a,
-    },
-  })),
-};
+const EMAIL = "info@lyniqmedia.com";
 
 export default function Home() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd) }}
-      />
-      <main id="main-content" className="m-0 w-full min-w-0 p-0">
-        <Navigation />
-        <Hero />
-        <Reveal>
-          <section className="stats-strip" aria-label="Kennzahlen">
-            <div className="stats-strip__grid">
-              {[
-                {
-                  num: "9+",
-                  sub: "Projekte gebaut",
-                  tag: "// 001",
-                  desc: "Von MVP bis SaaS — mit Case Studies belegt",
-                  fill: 90,
-                },
-                {
-                  num: "1W",
-                  sub: "MVP-Lieferzeit",
-                  tag: "// 002",
-                  desc: "Mehrere Projekte von Idee bis Deployment in einer Woche",
-                  fill: 100,
-                },
-                {
-                  num: "DE",
-                  sub: "Datenschutz-Fokus",
-                  tag: "// 003",
-                  desc: "Hosting & AVV projektbezogen — keine pauschalen Garantien",
-                  fill: 100,
-                },
-              ].map((stat, i) => (
-                <StatCard key={i} stat={stat} index={i} />
-              ))}
-            </div>
-          </section>
-        </Reveal>
-        <Reveal delay={0}>
-          <Manifesto />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <Services />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <Process />
-        </Reveal>
-        <Projects />
-        <Reveal delay={0.05}>
-          <Pricing />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <FAQ />
-        </Reveal>
-        <Reveal delay={0}>
-          <BottomCta />
-        </Reveal>
-        <Contact />
-        <Footer />
+    <div
+      style={{
+        position: "relative",
+        minHeight: "100dvh",
+        display: "flex",
+        flexDirection: "column",
+        background: "#060d18",
+        fontFamily: "var(--font-dm-sans), DM Sans, sans-serif",
+      }}
+    >
+      <main
+        id="main-content"
+        style={{
+          flex: "1 1 auto",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          padding: "48px 24px",
+        }}
+      >
+        <h1 style={{ margin: 0, fontSize: "inherit" }} aria-label="LYNIQ">
+          <LyniqLockup size={56} priority />
+        </h1>
+
+        <div
+          role="note"
+          aria-label="Hinweis zum Unternehmensmodell"
+          style={{
+            marginTop: 40,
+            maxWidth: 460,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 14,
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 12px",
+              borderRadius: 999,
+              border: "0.5px solid rgba(0,194,203,0.35)",
+              color: "#00c2cb",
+              fontFamily: "var(--font-mono), monospace",
+              fontSize: 11.5,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: "50%",
+                background: "#00c2cb",
+                boxShadow: "0 0 8px rgba(0,194,203,0.7)",
+              }}
+            />
+            Wird zum AI Venture Studio
+          </span>
+          <p
+            style={{
+              margin: 0,
+              fontSize: 15,
+              lineHeight: 1.65,
+              color: "rgba(245,249,255,0.62)",
+            }}
+          >
+            LYNIQ baut sich gerade neu auf: Statt Kundenprojekten entwickeln wir
+            eigene, KI-native Unternehmen für echte Probleme im Mittelstand.
+            Mehr dazu in Kürze.
+          </p>
+          <a
+            href={`mailto:${EMAIL}`}
+            style={{
+              marginTop: 6,
+              color: "rgba(245,249,255,0.85)",
+              fontSize: 14,
+              textDecoration: "none",
+              borderBottom: "0.5px solid rgba(245,249,255,0.3)",
+              paddingBottom: 2,
+            }}
+          >
+            {EMAIL}
+          </a>
+        </div>
       </main>
-    </>
+      <MinimalFooter />
+    </div>
   );
 }

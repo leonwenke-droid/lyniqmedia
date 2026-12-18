@@ -1,15 +1,7 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import path from "node:path";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
-import { LEGACY_ID_TO_SLUG } from "./src/lib/project-slugs";
-
-const projectRedirects = Object.entries(LEGACY_ID_TO_SLUG).map(([id, slug]) => ({
-  source: `/projekte/${id}`,
-  destination: `/projekte/${slug}`,
-  permanent: true,
-}));
 
 const withMDX = createMDX({
   extension: /\.mdx$/,
@@ -30,14 +22,27 @@ const nextConfig: NextConfig = {
   compress: true,
   pageExtensions: ["ts", "tsx", "mdx"],
   async redirects() {
-    return [
-      ...projectRedirects,
-      {
-        source: "/ueber-uns",
-        destination: "/ueber-mich",
-        permanent: true,
-      },
+    // Seite auf LYNIQ-Startseite reduziert (Übergang zum AI Venture Studio).
+    // Alte Agentur-Routen landen auf der Startseite. Bewusst temporär (307),
+    // solange offen ist, ob Inhalte zurückkommen.
+    const legacy = [
+      "/leistungen/:path*",
+      "/projekte/:path*",
+      "/wissen/:path*",
+      "/blog/:path*",
+      "/gastronomie",
+      "/ueber-mich",
+      "/ueber-uns",
+      "/zertifikate",
+      "/kontakt",
+      "/agb",
+      "/mockups-export/:path*",
     ];
+    return legacy.map((source) => ({
+      source,
+      destination: "/",
+      permanent: false,
+    }));
   },
   async headers() {
     // CSP breaks Spline + Next dev HMR locally — apply only in production.
@@ -58,7 +63,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "media-src 'self' data: blob:",
-              "connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://region1.google-analytics.com https://api.openai.com https://unpkg.com https://fonts.gstatic.com",
+              "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://unpkg.com https://fonts.gstatic.com",
               "font-src 'self' https://fonts.gstatic.com https://unpkg.com data:",
               "worker-src blob:",
               "frame-src https://www.openstreetmap.org",
@@ -91,14 +96,6 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
   },
   transpilePackages: [],
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "@burgerstation": path.join(__dirname, "vendor/burgerstation-client"),
-      "@burgerstation-shared": path.join(__dirname, "vendor/burgerstation-shared"),
-    };
-    return config;
-  },
 };
 
 export default withMDX(nextConfig);
