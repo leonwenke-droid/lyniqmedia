@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     }));
   },
   async headers() {
-    // CSP breaks Spline + Next dev HMR locally — apply only in production.
+    // CSP breaks Next dev HMR locally — apply only in production.
     if (process.env.NODE_ENV !== "production") {
       return [];
     }
@@ -58,19 +58,18 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              // Spline runtime: unsafe-eval + wasm-unsafe-eval (Safari WebAssembly)
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "media-src 'self' data: blob:",
-              "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://unpkg.com https://fonts.gstatic.com",
-              "font-src 'self' https://fonts.gstatic.com https://unpkg.com data:",
+              "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://fonts.gstatic.com",
+              "font-src 'self' https://fonts.gstatic.com data:",
               "worker-src blob:",
-              "frame-src https://www.openstreetmap.org",
+              "frame-src 'none'",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "object-src 'none'",
-              "form-action 'self' https://api.web3forms.com",
+              "form-action 'self'",
               "upgrade-insecure-requests",
             ].join("; "),
           },

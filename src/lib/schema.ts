@@ -57,8 +57,6 @@ export function personSchema() {
       "Künstliche Intelligenz",
       "Softwareentwicklung",
       "KMU Digitalisierung",
-      "Next.js",
-      "Supabase",
     ],
   };
 }
