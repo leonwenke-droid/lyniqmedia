@@ -1,0 +1,716 @@
+// Sitzplatz-Algorithmus aus der Abiball-App „Cabisino“, unverändert übernommen (nur Importe und Umfang gekürzt).
+export type Entry = {
+  id: string;
+  vorname: string;
+  nachname: string;
+  total_persons: number;
+  sitzwunsch?: string | null;
+};
+
+import {
+  ASSIGNABLE_TABLE_COUNT,
+  TABLE_CAPACITY,
+  TABLE_CAPACITY_MAX_EXCEPTION,
+  ZOLLHAUS_TABLE_COUNT,
+  isBufferTableIndex,
+} from "./zollhaus-tables";
+
+export const SEATS_PER_TABLE = TABLE_CAPACITY;
+
+export type WishContext = {
+  lookup: Map<string, Entry[]>;
+};
+
+export function buildWishContext(entries: Entry[]): WishContext {
+  const lookup = new Map<string, Entry[]>();
+  for (const entry of entries) {
+    const wish = entry.sitzwunsch?.trim();
+    lookup.set(
+      entry.id,
+      wish ? parseSitzwunschMentions(wish, entries, entry.id) : []
+    );
+  }
+  return { lookup };
+}
+
+function getWishTargets(ctx: WishContext, entryId: string): Entry[] {
+  return ctx.lookup.get(entryId) ?? [];
+}
+
+function entryHasPreferences(ctx: WishContext, entryId: string): boolean {
+  return getWishTargets(ctx, entryId).length > 0;
+}
+
+export type AssignedTable = {
+  entries: Entry[];
+  seatsUsed: number;
+  groupSplit?: boolean;
+  manuallyResolved?: boolean;
+};
+
+export type OversizedGroup = {
+  entries: Entry[];
+  names: string;
+};
+
+export type AssignSeatsResult = {
+  tables: AssignedTable[];
+  unfulfilledWishes: UnfulfilledWish[];
+  oversizedGroups: OversizedGroup[];
+  overCapacityEntries: Entry[];
+  stats: {
+    totalWishes: number;
+    fulfilledWishes: number;
+    fulfilledPercent: number;
+  };
+};
+
+export type UnfulfilledWish = {
+  from: Entry;
+  wanted: Entry;
+  reason: string;
+  /** True only when both entries wished to sit together but were placed apart. */
+  isMutualConflict: boolean;
+};
+
+export type EntryChipStatus = "fulfilled" | "neutral" | "conflict";
+
+type Cluster = Entry[];
+
+function clusterPersons(cluster: Cluster): number {
+  return cluster.reduce((sum, e) => sum + e.total_persons, 0);
+}
+
+const WISH_TOKEN_PREFIXES = [
+  /^mit\s+/i,
+  /^bei\s+/i,
+  /^(?:tisch\s+in\s+der\s+n[aä]he\s+von|in\s+der\s+n[aä]he\s+von|n[aä]he\s+von|neben)\s+/i,
+];
+
+function stripSameTablePrefixes(text: string): string {
+  let result = text.trim();
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const prefix of WISH_TOKEN_PREFIXES) {
+      const next = result.replace(prefix, "").trim();
+      if (next !== result) {
+        result = next;
+        changed = true;
+      }
+    }
+  }
+  return result;
+}
+
+function splitNameTokens(text: string): string[] {
+  return text
+    .split(/\s*,\s*|\s+und\s+|\s*&\s*/i)
+    .map((t) => t.trim())
+    .filter(Boolean);
+}
+
+function entryFullName(entry: Entry): string {
+  return `${entry.vorname} ${entry.nachname}`.trim().toLowerCase();
+}
+
+function matchTokenToEntries(token: string, entries: Entry[]): Entry[] {
+  const t = token.trim().toLowerCase();
+  if (!t) return [];
+
+  const matches: Entry[] = [];
+  for (const entry of entries) {
+    const full = entryFullName(entry);
+    const first = entry.vorname.trim().toLowerCase();
+    const last = entry.nachname.trim().toLowerCase();
+
+    const matched =
+      full === t ||
+      first === t ||
+      last === t ||
+      (t.length > 3 && (full.includes(t) || first.includes(t) || last.includes(t)));
+
+    if (matched) matches.push(entry);
+  }
+  return matches;
+}
+
+/** Parse sitzwunsch tokens and match against registered entries (same-table only). */
+export function parseSitzwunschMentions(
+  sitzwunsch: string,
+  entries: Entry[],
+  excludeId?: string
+): Entry[] {
+  const wish = sitzwunsch.trim();
+  if (!wish) return [];
+
+  const seen = new Set<string>();
+  const result: Entry[] = [];
+
+  for (const rawToken of splitNameTokens(wish)) {
+    const token = stripSameTablePrefixes(rawToken);
+    if (!token) continue;
+    for (const entry of matchTokenToEntries(token, entries)) {
+      if (entry.id === excludeId || seen.has(entry.id)) continue;
+      seen.add(entry.id);
+      result.push(entry);
+    }
+  }
+
+  return result;
+}
+
+export function parseSameTableMentions(
+  sitzwunsch: string,
+  entries: Entry[],
+  excludeId?: string
+): Entry[] {
+  return parseSitzwunschMentions(sitzwunsch, entries, excludeId);
+}
+
+export function collectUnresolvableNames(entries: Entry[]): string[] {
+  const names = new Set<string>();
+  for (const entry of entries) {
+    const wish = entry.sitzwunsch?.trim();
+    if (!wish) continue;
+    for (const rawToken of splitNameTokens(wish)) {
+      const token = stripSameTablePrefixes(rawToken);
+      if (!token) continue;
+      if (matchTokenToEntries(token, entries).length === 0) {
+        names.add(token);
+      }
+    }
+  }
+  return Array.from(names).sort();
+}
+
+function buildSameTableGraph(entries: Entry[], ctx: WishContext): Map<string, Set<string>> {
+  const graph = new Map<string, Set<string>>();
+  const ensure = (id: string) => {
+    if (!graph.has(id)) graph.set(id, new Set());
+  };
+
+  for (const entry of entries) {
+    ensure(entry.id);
+    for (const other of getWishTargets(ctx, entry.id)) {
+      ensure(other.id);
+      graph.get(entry.id)!.add(other.id);
+      graph.get(other.id)!.add(entry.id);
+    }
+  }
+
+  return graph;
+}
+
+function connectedComponents(entries: Entry[], graph: Map<string, Set<string>>): Cluster[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const visited = new Set<string>();
+  const clusters: Cluster[] = [];
+
+  for (const entry of entries) {
+    if (visited.has(entry.id)) continue;
+
+    const stack = [entry.id];
+    const cluster: Cluster = [];
+
+    while (stack.length > 0) {
+      const id = stack.pop()!;
+      if (visited.has(id)) continue;
+      visited.add(id);
+      const e = byId.get(id);
+      if (e) cluster.push(e);
+      for (const neighbor of Array.from(graph.get(id) ?? [])) {
+        if (!visited.has(neighbor)) stack.push(neighbor);
+      }
+    }
+
+    clusters.push(cluster);
+  }
+
+  return clusters;
+}
+
+function countCrossPreferences(
+  groupA: Cluster,
+  groupB: Cluster,
+  graph: Map<string, Set<string>>
+): number {
+  let cross = 0;
+  for (const a of groupA) {
+    for (const b of groupB) {
+      if (graph.get(a.id)?.has(b.id)) cross++;
+    }
+  }
+  return cross;
+}
+
+/** Split cluster at the break with fewest cross-preferences between sub-groups. */
+function splitClusterOptimal(
+  cluster: Cluster,
+  graph: Map<string, Set<string>>
+): [Cluster, Cluster] {
+  const n = cluster.length;
+  if (n <= 1) return [cluster, []];
+
+  let bestA: Cluster = [cluster[0]];
+  let bestB: Cluster = cluster.slice(1);
+  let minCross = countCrossPreferences(bestA, bestB, graph);
+
+  for (let mask = 1; mask < (1 << n) - 1; mask++) {
+    const groupA: Cluster = [];
+    const groupB: Cluster = [];
+    for (let i = 0; i < n; i++) {
+      if (mask & (1 << i)) groupA.push(cluster[i]);
+      else groupB.push(cluster[i]);
+    }
+    if (groupA.length === 0 || groupB.length === 0) continue;
+
+    const cross = countCrossPreferences(groupA, groupB, graph);
+    if (cross < minCross) {
+      minCross = cross;
+      bestA = groupA;
+      bestB = groupB;
+    }
+  }
+
+  return [bestA, bestB];
+}
+
+function splitUntilFits(
+  cluster: Cluster,
+  graph: Map<string, Set<string>>
+): Cluster[] {
+  const queue: Cluster[] = [cluster];
+  const result: Cluster[] = [];
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    if (clusterPersons(current) <= SEATS_PER_TABLE || current.length <= 1) {
+      result.push(current);
+      continue;
+    }
+    const [partA, partB] = splitClusterOptimal(current, graph);
+    queue.unshift(partB, partA);
+  }
+
+  return result;
+}
+
+function isNeutralCluster(cluster: Cluster, ctx: WishContext): boolean {
+  return cluster.every((e) => !entryHasPreferences(ctx, e.id));
+}
+
+function createEmptyTables(count: number): AssignedTable[] {
+  return Array.from({ length: Math.max(count, 1) }, () => ({
+    entries: [],
+    seatsUsed: 0,
+  }));
+}
+
+function tableRemaining(table: AssignedTable): number {
+  if (table.seatsUsed >= TABLE_CAPACITY) {
+    return TABLE_CAPACITY_MAX_EXCEPTION - table.seatsUsed;
+  }
+  return TABLE_CAPACITY - table.seatsUsed;
+}
+
+function fitsStandardCapacity(table: AssignedTable, needed: number): boolean {
+  return table.seatsUsed + needed <= TABLE_CAPACITY;
+}
+
+function fitsExceptionCapacity(table: AssignedTable, needed: number): boolean {
+  return table.seatsUsed + needed <= TABLE_CAPACITY_MAX_EXCEPTION;
+}
+
+function isAssignableTableIndex(tableIdx: number): boolean {
+  return tableIdx >= 0 && tableIdx < ASSIGNABLE_TABLE_COUNT && !isBufferTableIndex(tableIdx);
+}
+
+function findBestTableForCluster(
+  tables: AssignedTable[],
+  needed: number
+): number | null {
+  let bestIdx: number | null = null;
+  let bestRemaining = -1;
+
+  for (let i = 0; i < tables.length; i++) {
+    if (!isAssignableTableIndex(i)) continue;
+    if (!fitsStandardCapacity(tables[i], needed)) continue;
+    const remaining = TABLE_CAPACITY - tables[i].seatsUsed;
+    if (remaining > bestRemaining) {
+      bestRemaining = remaining;
+      bestIdx = i;
+    }
+  }
+  if (bestIdx !== null) return bestIdx;
+
+  bestRemaining = -1;
+  for (let i = 0; i < tables.length; i++) {
+    if (!isAssignableTableIndex(i)) continue;
+    if (!fitsExceptionCapacity(tables[i], needed)) continue;
+    const remaining = TABLE_CAPACITY_MAX_EXCEPTION - tables[i].seatsUsed;
+    if (remaining > bestRemaining) {
+      bestRemaining = remaining;
+      bestIdx = i;
+    }
+  }
+
+  return bestIdx;
+}
+
+function assignClusterToTable(
+  tables: AssignedTable[],
+  cluster: Cluster,
+  tableIdx: number
+) {
+  tables[tableIdx].entries.push(...cluster);
+  tables[tableIdx].seatsUsed += clusterPersons(cluster);
+}
+
+function findTableForCluster(
+  tables: AssignedTable[],
+  needed: number,
+  lockTableCount: boolean
+): number {
+  const fit = findBestTableForCluster(tables, needed);
+  if (fit !== null) return fit;
+
+  if (lockTableCount && tables.length > 0) {
+    let bestIdx = 0;
+    let bestRemaining = -Infinity;
+    for (let i = 0; i < tables.length; i++) {
+      if (!isAssignableTableIndex(i)) continue;
+      const remaining = tableRemaining(tables[i]);
+      if (remaining > bestRemaining) {
+        bestRemaining = remaining;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  }
+
+  return tables.length;
+}
+
+function assignCluster(
+  tables: AssignedTable[],
+  cluster: Cluster,
+  lockTableCount: boolean
+) {
+  const needed = clusterPersons(cluster);
+  let tableIdx = findBestTableForCluster(tables, needed);
+
+  if (tableIdx === null) {
+    if (lockTableCount) {
+      tableIdx = findTableForCluster(tables, needed, true);
+    } else {
+      tables.push({ entries: [], seatsUsed: 0 });
+      tableIdx = tables.length - 1;
+    }
+  }
+
+  assignClusterToTable(tables, cluster, tableIdx);
+}
+
+function assignClusterPartsAdjacent(
+  tables: AssignedTable[],
+  parts: Cluster[],
+  lockTableCount: boolean
+) {
+  if (parts.length === 0) return;
+
+  let startIdx = findBestTableForCluster(tables, clusterPersons(parts[0]));
+  if (startIdx === null) {
+    startIdx = lockTableCount
+      ? findTableForCluster(tables, clusterPersons(parts[0]), true)
+      : tables.length;
+    if (!lockTableCount) tables.push({ entries: [], seatsUsed: 0 });
+  }
+
+  for (let i = 0; i < parts.length; i++) {
+    let targetIdx =
+      i === 0 ? startIdx : Math.min(startIdx + i, ASSIGNABLE_TABLE_COUNT - 1);
+    if (lockTableCount) {
+      if (!isAssignableTableIndex(targetIdx)) {
+        targetIdx =
+          findBestTableForCluster(tables, clusterPersons(parts[i])) ??
+          findTableForCluster(tables, clusterPersons(parts[i]), true);
+      }
+    } else {
+      while (targetIdx >= tables.length) {
+        tables.push({ entries: [], seatsUsed: 0 });
+      }
+    }
+
+    assignClusterToTable(tables, parts[i], targetIdx);
+    if (parts.length > 1) tables[targetIdx].groupSplit = true;
+  }
+}
+
+function assignLargePreferenceCluster(
+  tables: AssignedTable[],
+  cluster: Cluster,
+  graph: Map<string, Set<string>>,
+  oversizedGroups: OversizedGroup[],
+  overCapacityEntries: Entry[],
+  lockTableCount: boolean
+) {
+  const persons = clusterPersons(cluster);
+
+  if (cluster.length === 1 && cluster[0].total_persons > TABLE_CAPACITY_MAX_EXCEPTION) {
+    overCapacityEntries.push(cluster[0]);
+    assignCluster(tables, cluster, lockTableCount);
+    return;
+  }
+
+  if (persons <= TABLE_CAPACITY_MAX_EXCEPTION) {
+    assignCluster(tables, cluster, lockTableCount);
+    return;
+  }
+
+  oversizedGroups.push({
+    entries: cluster,
+    names: cluster.map((e) => `${e.vorname} ${e.nachname}`).join(", "),
+  });
+  const parts = splitUntilFits(cluster, graph);
+  assignClusterPartsAdjacent(tables, parts, lockTableCount);
+}
+
+function assignNeutralEntries(
+  tables: AssignedTable[],
+  neutrals: Entry[],
+  lockTableCount: boolean
+) {
+  const sorted = [...neutrals].sort((a, b) => b.total_persons - a.total_persons);
+
+  for (const entry of sorted) {
+    const needed = entry.total_persons;
+    let tableIdx = findBestTableForCluster(tables, needed);
+
+    if (tableIdx === null) {
+      if (lockTableCount) {
+        tableIdx = findTableForCluster(tables, needed, true);
+      } else {
+        tables.push({ entries: [], seatsUsed: 0 });
+        tableIdx = tables.length - 1;
+      }
+    }
+
+    assignClusterToTable(tables, [entry], tableIdx);
+  }
+}
+
+export function mentionsMutually(
+  entryA: Entry,
+  entryB: Entry,
+  allEntries?: Entry[],
+  ctx?: WishContext
+): boolean {
+  const entries = allEntries ?? [entryA, entryB];
+  const wishCtx = ctx ?? buildWishContext(entries);
+
+  const aMentionsB = getWishTargets(wishCtx, entryA.id).some(
+    (e) => e.id === entryB.id
+  );
+  const bMentionsA = getWishTargets(wishCtx, entryB.id).some(
+    (e) => e.id === entryA.id
+  );
+
+  return aMentionsB && bMentionsA;
+}
+
+export function entryOnSameTable(
+  tables: AssignedTable[],
+  entryA: Entry,
+  entryB: Entry
+): boolean {
+  return tables.some(
+    (t) =>
+      t.entries.some((e) => e.id === entryA.id) &&
+      t.entries.some((e) => e.id === entryB.id)
+  );
+}
+
+function computeUnfulfilledWishes(
+  entries: Entry[],
+  tables: AssignedTable[],
+  ctx: WishContext
+): UnfulfilledWish[] {
+  const unfulfilled: UnfulfilledWish[] = [];
+
+  for (const entry of entries) {
+    for (const wanted of getWishTargets(ctx, entry.id)) {
+      if (entryOnSameTable(tables, entry, wanted)) continue;
+
+      unfulfilled.push({
+        from: entry,
+        wanted,
+        reason: `${entry.vorname} ${entry.nachname} wollte mit ${wanted.vorname} ${wanted.nachname} sitzen`,
+        isMutualConflict: mentionsMutually(entry, wanted, entries, ctx),
+      });
+    }
+  }
+
+  return unfulfilled;
+}
+
+function computeWishStats(
+  entries: Entry[],
+  tables: AssignedTable[],
+  ctx: WishContext
+): AssignSeatsResult["stats"] {
+  let totalWishes = 0;
+  let fulfilledWishes = 0;
+
+  for (const entry of entries) {
+    for (const wanted of getWishTargets(ctx, entry.id)) {
+      totalWishes++;
+      if (entryOnSameTable(tables, entry, wanted)) fulfilledWishes++;
+    }
+  }
+
+  const fulfilledPercent =
+    totalWishes === 0 ? 100 : Math.round((fulfilledWishes / totalWishes) * 100);
+
+  return { totalWishes, fulfilledWishes, fulfilledPercent };
+}
+
+export type TableSatisfaction = "none" | "partial" | "full" | "overfull" | "conflict";
+
+export function getTableSatisfaction(
+  table: AssignedTable,
+  allEntries: Entry[],
+  unfulfilledWishes: UnfulfilledWish[],
+  ctx?: WishContext
+): TableSatisfaction {
+  const wishCtx = ctx ?? buildWishContext(allEntries);
+  if (table.seatsUsed > TABLE_CAPACITY_MAX_EXCEPTION) return "overfull";
+
+  const hasConflictOnTable = unfulfilledWishes.some(
+    (w) =>
+      w.isMutualConflict &&
+      (table.entries.some((e) => e.id === w.from.id) ||
+        table.entries.some((e) => e.id === w.wanted.id))
+  );
+  if (hasConflictOnTable) return "conflict";
+
+  const withWish = table.entries.filter((e) => entryHasPreferences(wishCtx, e.id));
+  if (withWish.length === 0) return "none";
+
+  let hasAnyMention = false;
+  let allOnSameTable = true;
+
+  for (const entry of withWish) {
+    const mentions = getWishTargets(wishCtx, entry.id);
+    if (mentions.length === 0) continue;
+
+    hasAnyMention = true;
+
+    for (const wanted of mentions) {
+      const onTable = table.entries.some((e) => e.id === wanted.id);
+      if (!onTable) allOnSameTable = false;
+    }
+  }
+
+  if (!hasAnyMention) return "none";
+  if (allOnSameTable) return "full";
+  return "partial";
+}
+
+export function getEntryChipStatus(
+  entry: Entry,
+  table: AssignedTable,
+  allEntries: Entry[],
+  allTables: AssignedTable[],
+  unfulfilledWishes: UnfulfilledWish[],
+  overCapacityIds: Set<string>
+): EntryChipStatus {
+  const wishCtx = buildWishContext(allEntries);
+  if (overCapacityIds.has(entry.id)) return "conflict";
+
+  const hasMutualConflict = unfulfilledWishes.some(
+    (w) =>
+      w.isMutualConflict &&
+      (w.from.id === entry.id || w.wanted.id === entry.id)
+  );
+  if (hasMutualConflict) return "conflict";
+
+  if (!entryHasPreferences(wishCtx, entry.id)) return "neutral";
+
+  const targets = getWishTargets(wishCtx, entry.id);
+  const allOnTable = targets.every((wanted) =>
+    table.entries.some((e) => e.id === wanted.id)
+  );
+  if (!allOnTable) return "neutral";
+
+  return "fulfilled";
+}
+export function assignSeats(entries: Entry[]): AssignSeatsResult {
+  const emptyResult: AssignSeatsResult = {
+    tables: [],
+    unfulfilledWishes: [],
+    oversizedGroups: [],
+    overCapacityEntries: [],
+    stats: { totalWishes: 0, fulfilledWishes: 0, fulfilledPercent: 100 },
+  };
+
+  if (entries.length === 0) return emptyResult;
+
+  const overCapacityEntries: Entry[] = [];
+  const oversizedGroups: OversizedGroup[] = [];
+
+  for (const entry of entries) {
+    if (entry.total_persons > TABLE_CAPACITY_MAX_EXCEPTION) {
+      overCapacityEntries.push(entry);
+    }
+  }
+
+  const initialTableCount = ZOLLHAUS_TABLE_COUNT;
+  const lockTableCount = true;
+
+  const wishCtx = buildWishContext(entries);
+  const graph = buildSameTableGraph(entries, wishCtx);
+  const clusters = connectedComponents(entries, graph);
+
+  const preferenceClusters = clusters.filter((c) => !isNeutralCluster(c, wishCtx));
+  const neutralEntries = clusters
+    .filter((c) => isNeutralCluster(c, wishCtx))
+    .flat()
+    .sort((a, b) => b.total_persons - a.total_persons);
+
+  preferenceClusters.sort((a, b) => clusterPersons(b) - clusterPersons(a));
+
+  const tables = createEmptyTables(initialTableCount);
+
+  for (const cluster of preferenceClusters) {
+    assignLargePreferenceCluster(
+      tables,
+      cluster,
+      graph,
+      oversizedGroups,
+      overCapacityEntries,
+      lockTableCount
+    );
+  }
+
+  assignNeutralEntries(tables, neutralEntries, lockTableCount);
+
+  let resultTables = tables;
+  while (resultTables.length < ZOLLHAUS_TABLE_COUNT) {
+    resultTables.push({ entries: [], seatsUsed: 0 });
+  }
+  resultTables = resultTables.slice(0, ZOLLHAUS_TABLE_COUNT);
+
+  const unfulfilledWishes = computeUnfulfilledWishes(entries, resultTables, wishCtx);
+  const stats = computeWishStats(entries, resultTables, wishCtx);
+
+  return {
+    tables: resultTables,
+    unfulfilledWishes,
+    oversizedGroups,
+    overCapacityEntries: Array.from(
+      new Map(overCapacityEntries.map((e) => [e.id, e])).values()
+    ),
+    stats,
+  };
+}
