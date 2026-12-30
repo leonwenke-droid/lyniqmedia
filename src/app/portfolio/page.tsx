@@ -47,7 +47,29 @@ function ProjectPreview({ name }: { name: string }) {
   const hermann = name === "Hermann";
   const accent = quorum ? "#b4532a" : hermann ? "#003399" : "#185fa5";
   const background = quorum ? "#f6f3ee" : hermann ? "#eef3fa" : "#f5f5f3";
-  const nav = quorum ? ["Übersicht", "Aufgaben", "Kalender", "Arbeitsgruppen"] : ["Übersicht", "Aufgaben", "Schichten", "Teams"];
+  const nav = quorum ? ["Übersicht", "Aufgaben", "Planung", "Sitzungen", "Arbeitsgruppen", "Projekte", "Mail"] : ["Übersicht", "Aufgaben", "Schichten", "Teams", "Material", "Finanzen"];
+  if (hermann) {
+    const clips = [
+      {slug:"neues-design",title:"Das neue Design"},
+      {slug:"stempeln-mit-qr",title:"QR-Zeiterfassung"},
+      {slug:"monat-abgeben",title:"Monatsabschluss"},
+    ];
+    return (
+      <figure className="mb-8 rounded-2xl border border-white/10 bg-[#111e30] p-4 sm:p-8">
+        <div className="grid gap-5 sm:grid-cols-3">
+          {clips.map(clip => (
+            <div key={clip.slug} className="min-w-0">
+              <video controls playsInline preload="none" poster={`https://bfd-zeiterfassung.vercel.app/neu/${clip.slug}/poster.jpg`} className="mx-auto block w-full max-w-[260px] rounded-xl bg-[#123293]" style={{aspectRatio:"9 / 16",objectFit:"contain"}} aria-label={clip.title}>
+                <source src={`https://bfd-zeiterfassung.vercel.app/neu/${clip.slug}/web.mp4`} type="video/mp4"/>
+              </video>
+              <p className="mt-3 text-center text-sm font-medium">{clip.title}</p>
+            </div>
+          ))}
+        </div>
+        <figcaption className="mt-5 text-center text-xs text-white/60">Originale Produktvideos aus Hermann · direkt abspielbar</figcaption>
+      </figure>
+    );
+  }
   return (
     <figure className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-[#111e30] p-3 sm:p-8">
       <div className="mx-auto overflow-hidden rounded-xl shadow-2xl" style={{background, color:"#202020", maxWidth: hermann ? 420 : 900}}>
@@ -68,9 +90,12 @@ function ProjectPreview({ name }: { name: string }) {
           <div className="grid min-h-[300px] grid-cols-1 sm:grid-cols-[145px_minmax(0,1fr)]">
             <aside className="hidden border-r border-black/10 p-4 sm:block"><strong className="text-xl" style={{color:accent}}>{quorum ? "quorum." : "OrgFlow"}</strong><div className="mt-7 space-y-2">{nav.map((t,i)=><div key={t} className="rounded-lg px-2 py-2 text-xs" style={{background:i===0?"#ffffff":"transparent",color:i===0?accent:"#666"}}>{t}</div>)}</div></aside>
             <div className="min-w-0 p-4 sm:p-6">
-              <p className="text-xs text-black/50">{quorum ? "Workspace" : "Organisation"}</p><h4 className="mt-1 text-xl font-semibold">{quorum ? "Gemeinsam handlungsfähig." : "Aufgabenübersicht"}</h4>
-              <div className="mt-5 grid grid-cols-3 gap-2">{(quorum?["Aufgaben","Termine","Arbeitsgruppen"]:["Aufgaben","Schichten","Teams"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-[10px] text-black/60">{t}</p><strong className="text-xl" style={{color:accent}}>{[8,3,4][i]}</strong></div>)}</div>
-              <div className="mt-4 grid grid-cols-2 gap-3">{(quorum?["Nächste Termine","Offene Aufgaben"]:["Offen","In Arbeit"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="mb-3 text-xs font-semibold">{t}</p>{(i===0?["Planung abstimmen","Treffen vorbereiten"]:["Material prüfen","Aufgaben verteilen"]).map(a=><div key={a} className="mb-2 rounded-md border border-black/10 p-2 text-[10px]">{a}</div>)}</div>)}</div>
+              <p className="text-xs text-black/50">{quorum ? "Workspace" : "Organisation"}</p><h4 className="mt-1 text-xl font-semibold">{quorum ? "Guten Morgen, Max." : "Guten Morgen, Max"}</h4>
+              <p className="mt-1 text-xs text-black/60">{quorum ? "Alles Wichtige für deine Arbeit im Plenum." : "Hier ist, was heute noch wichtig ist."}</p><div className="mt-5 grid grid-cols-3 gap-2">{(quorum?["Aufgaben","Termine","Arbeitsgruppen"]:["Engagement","Rang in der Org","Offene Aufgaben"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-[10px] text-black/60">{t}</p><strong className="text-xl" style={{color:accent}}>{[8,3,4][i]}</strong></div>)}</div>
+              <div className="mt-4 grid grid-cols-2 gap-3">{(quorum?["Meine Aufgaben","Nächste Sitzung"]:["Meine Aufgaben","Nächste Schichten"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="mb-3 text-xs font-semibold">{t}</p>{(i===0?["Planung abstimmen","Treffen vorbereiten"]:["Material prüfen","Aufgaben verteilen"]).map(a=><div key={a} className="mb-2 rounded-md border border-black/10 p-2 text-[10px]">{a}</div>)}</div>)}</div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {(quorum?["Diese Woche","Meine Arbeitsgruppen"]:["Schichtplanung","Engagement"]).map((label,i)=><div key={label} className="rounded-xl border border-black/10 bg-white p-3"><p className="mb-3 text-xs font-semibold">{label}</p><div className="flex items-center gap-2"><span className="rounded-md px-2 py-2 text-xs font-semibold" style={{background:quorum?"#f6f3ee":"#e6f1fb",color:accent}}>{i===0?"12":"03"}</span><div className="text-[11px]">{quorum?(i===0?"Planung · 10:00":"Öffentlichkeitsarbeit"):(i===0?"Aufbau · 09:00":"Aufgaben & Schichten")}</div></div></div>)}
+              </div>
             </div>
           </div>
         )}
