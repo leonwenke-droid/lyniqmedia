@@ -40,6 +40,46 @@ const projects = [
   },
 ] as const;
 
+
+// Isolated portfolio UI excerpts: no authentication, backend or real member data.
+function ProjectPreview({ name }: { name: string }) {
+  const quorum = name === "Quorum";
+  const hermann = name === "Hermann";
+  const accent = quorum ? "#b4532a" : hermann ? "#003399" : "#185fa5";
+  const background = quorum ? "#f6f3ee" : hermann ? "#eef3fa" : "#f5f5f3";
+  const nav = quorum ? ["Übersicht", "Aufgaben", "Kalender", "Arbeitsgruppen"] : ["Übersicht", "Aufgaben", "Schichten", "Teams"];
+  return (
+    <figure className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-[#111e30] p-3 sm:p-8">
+      <div className="mx-auto overflow-hidden rounded-xl shadow-2xl" style={{background, color:"#202020", maxWidth: hermann ? 420 : 900}}>
+        <div className="flex items-center gap-2 border-b border-black/10 bg-white/70 px-4 py-3">
+          <span className="h-2 w-2 rounded-full bg-[#ef8278]"/><span className="h-2 w-2 rounded-full bg-[#eac46d]"/><span className="h-2 w-2 rounded-full bg-[#77bb91]"/>
+          <span className="ml-3 text-xs text-black/50">{name} · Demo</span>
+        </div>
+        {hermann ? (
+          <div className="space-y-4 p-5">
+            <div className="flex items-center justify-between"><strong style={{color:accent}}>Hermann</strong><span className="text-xs">Heute</span></div>
+            <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full text-white" style={{background:accent}}>M</span><div><strong>Hallo Max</strong><p className="text-xs text-black/60">Dein Bundesfreiwilligendienst</p></div></div>
+            <div className="h-1 rounded bg-black/10"><div className="h-1 w-1/3 rounded" style={{background:accent}}/></div>
+            <div className="rounded-2xl bg-white p-5"><p className="text-xs text-black/60">Dienstzeit heute</p><p className="my-2 text-3xl font-semibold tabular-nums">04:30</p><div className="rounded-xl p-3 text-center text-sm font-semibold text-white" style={{background:accent}}>QR-Code scannen</div></div>
+            <div className="grid grid-cols-2 gap-3">{["Monatsübersicht","Excel-Export"].map(t=><div key={t} className="rounded-xl bg-white p-3 text-sm font-medium">{t}</div>)}</div>
+            <div className="flex justify-around border-t border-black/10 pt-3 text-xs" style={{color:accent}}><span>Heute</span><span>Monat</span><span>Mehr</span></div>
+          </div>
+        ) : (
+          <div className="grid min-h-[300px] grid-cols-1 sm:grid-cols-[145px_minmax(0,1fr)]">
+            <aside className="hidden border-r border-black/10 p-4 sm:block"><strong className="text-xl" style={{color:accent}}>{quorum ? "quorum." : "OrgFlow"}</strong><div className="mt-7 space-y-2">{nav.map((t,i)=><div key={t} className="rounded-lg px-2 py-2 text-xs" style={{background:i===0?"#ffffff":"transparent",color:i===0?accent:"#666"}}>{t}</div>)}</div></aside>
+            <div className="min-w-0 p-4 sm:p-6">
+              <p className="text-xs text-black/50">{quorum ? "Workspace" : "Organisation"}</p><h4 className="mt-1 text-xl font-semibold">{quorum ? "Gemeinsam handlungsfähig." : "Aufgabenübersicht"}</h4>
+              <div className="mt-5 grid grid-cols-3 gap-2">{(quorum?["Aufgaben","Termine","Arbeitsgruppen"]:["Aufgaben","Schichten","Teams"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-[10px] text-black/60">{t}</p><strong className="text-xl" style={{color:accent}}>{[8,3,4][i]}</strong></div>)}</div>
+              <div className="mt-4 grid grid-cols-2 gap-3">{(quorum?["Nächste Termine","Offene Aufgaben"]:["Offen","In Arbeit"]).map((t,i)=><div key={t} className="rounded-xl border border-black/10 bg-white p-3"><p className="mb-3 text-xs font-semibold">{t}</p>{(i===0?["Planung abstimmen","Treffen vorbereiten"]:["Material prüfen","Aufgaben verteilen"]).map(a=><div key={a} className="mb-2 rounded-md border border-black/10 p-2 text-[10px]">{a}</div>)}</div>)}</div>
+            </div>
+          </div>
+        )}
+      </div>
+      <figcaption className="mt-4 text-center text-xs text-white/60">UI-Vorschau nach dem Projekt-Designsystem · illustrative Beispieldaten</figcaption>
+    </figure>
+  );
+}
+
 export default function PortfolioPage() {
   return (
     <div className="relative min-h-dvh bg-[#060d18] text-[#f5f9ff]">
@@ -52,7 +92,7 @@ export default function PortfolioPage() {
         </a>
       </header>
 
-      <main id="main-content" className="relative mx-auto max-w-[1080px] px-6 pb-16 pt-16 sm:px-10 sm:pt-24">
+      <main id="main-content" className="relative px-6 pb-16 pt-16 sm:px-10 sm:pt-24" style={{width:"100%",maxWidth:1080,margin:"0 auto",paddingInline:"clamp(20px,4vw,40px)"}}>
         <section aria-labelledby="portfolio-title" className="mb-14 max-w-[760px] sm:mb-20">
           <p className="mb-5 text-sm font-medium text-[#50d0e0]">Portfolio / Leon Wenke</p>
           <h1 id="portfolio-title" className="text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[1.05] tracking-[-0.06em]" style={{ fontFamily: "var(--font-sora), Sora, sans-serif" }}>
@@ -70,9 +110,10 @@ export default function PortfolioPage() {
             <h2 id="projects-heading" className="text-2xl font-semibold tracking-tight">Ausgewählte Projekte</h2>
             <p className="text-sm text-white/55">Eigene Praxis- und Entwicklungsprojekte</p>
           </div>
-          <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#0a1422]">
-            {projects.map((project, index) => (
-              <article key={project.name} className={index === 0 ? "p-6 sm:p-9" : "border-t border-white/10 p-6 sm:p-9"}>
+          <div className="grid gap-8">
+            {projects.map((project) => (
+              <article key={project.name} className="rounded-[24px] border border-white/10 bg-[#0a1422] p-5 sm:p-9">
+                <ProjectPreview name={project.name} />
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-12">
                   <div>
                     <p className="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-white/55">{project.type}</p>
