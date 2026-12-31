@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import LyniqLockup from "@/components/LyniqLockup";
 import MinimalFooter from "@/components/MinimalFooter";
+import AutomationFeature from "@/components/portfolio/AutomationFeature";
 import DoubleSlitDemo from "@/components/portfolio/DoubleSlitDemo";
+import InitialHashScroll from "@/components/portfolio/InitialHashScroll";
 import SeatingDemo from "@/components/portfolio/SeatingDemo";
 import styles from "@/components/portfolio/portfolio.module.css";
 import { buildPageMetadata } from "@/lib/seo";
@@ -116,6 +118,8 @@ export default function PortfolioPage() {
             sich ausprobieren.
           </p>
         </div>
+
+        <AutomationFeature email={EMAIL} />
 
         <nav aria-label="Projekte">
           <ul className={styles.index}>
@@ -499,6 +503,7 @@ export default function PortfolioPage() {
         </section>
       </main>
       <MinimalFooter />
+      <InitialHashScroll />
     </div>
   );
 }
