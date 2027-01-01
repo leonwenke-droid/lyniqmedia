@@ -66,7 +66,7 @@ export default function BookingChooser() {
           transition: "background 0.2s ease, border-color 0.2s ease",
         }}
       >
-        Fachgespräch vereinbaren
+        Projekt besprechen
       </button>
 
       <dialog

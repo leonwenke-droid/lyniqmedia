@@ -1,9 +1,7 @@
 # LYNIQ
 
-> LYNIQ ist ein AI Venture Studio aus Ostfriesland. Statt Kundenprojekten
-> baut LYNIQ eigene, KI-native Unternehmen für echte Probleme im Mittelstand.
-> Die Website befindet sich im Umbau; frühere Agentur-Inhalte (Leistungen,
-> Projekte, Blog) sind nicht mehr online.
+> Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen
+> und Automatisierungen für Unternehmen und Organisationen.
 
 ## Unternehmen
 - Name: LYNIQ (früher: LYNIQ Media)
@@ -11,4 +9,5 @@
 - Adresse: Alte Poststraße 17a, 26835 Holtland, Ostfriesland, Deutschland
 - Kontakt: info@lyniqmedia.com
 - Website: https://lyniqmedia.com
+- Portfolio von Leon Wenke: https://lyniqmedia.com/portfolio
 - LinkedIn: https://www.linkedin.com/in/leon-wenke/

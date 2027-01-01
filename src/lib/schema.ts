@@ -21,7 +21,7 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/brand/lyniq-mark.svg`,
     description:
-      "AI Venture Studio aus Ostfriesland: LYNIQ baut eigene, KI-native Unternehmen für den Mittelstand.",
+      "Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen und Automatisierungen für Unternehmen und Organisationen.",
     founder: { "@id": PERSON_ID },
     address: {
       "@type": "PostalAddress",
@@ -67,7 +67,7 @@ export function websiteSchema() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: "LYNIQ",
-    description: "AI Venture Studio aus Ostfriesland",
+    description: "Web-Apps und Automatisierungen für Unternehmen und Organisationen",
     publisher: { "@id": ORGANIZATION_ID },
     inLanguage: "de-DE",
   };

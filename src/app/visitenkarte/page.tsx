@@ -15,7 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Leon Wenke — LYNIQ",
   description:
-    "Leon Wenke, Gründer von LYNIQ — im Austausch mit Unternehmen aus Ostfriesland.",
+    "Leon Wenke, LYNIQ: Web-Apps und Automatisierungen für Unternehmen und Organisationen.",
   path: "/visitenkarte",
   absoluteTitle: true,
   robots: { index: false, follow: false },
@@ -197,7 +197,7 @@ export default function VisitenkartePage() {
               letterSpacing: "0.02em",
             }}
           >
-            {"// Gründer · LYNIQ"}
+            {"// Webentwicklung und Automatisierung · LYNIQ"}
           </p>
           <p
             style={{
@@ -208,7 +208,7 @@ export default function VisitenkartePage() {
               margin: "0 0 1.5rem",
             }}
           >
-            Wir hören zu, bevor wir bauen
+            Web-Apps und Automatisierungen
           </p>
         </header>
 
@@ -222,7 +222,7 @@ export default function VisitenkartePage() {
               margin: "0 0 10px",
             }}
           >
-            {"// Woran ich gerade arbeite"}
+            {"// Wobei ich unterstütze"}
           </h2>
           <p
             style={{
@@ -232,10 +232,8 @@ export default function VisitenkartePage() {
               margin: "0 0 12px",
             }}
           >
-            LYNIQ ist ein AI Venture Studio aus Ostfriesland. Statt eine Idee zu
-            entwickeln und dann einen Markt dafür zu suchen, drehen wir die
-            Reihenfolge um: erst verstehen, wo Betriebe im Alltag wirklich Zeit
-            oder Geld verlieren — erst danach, ob und was wir bauen.
+            Ich entwickle Web-Apps und interne Tools, verbinde bestehende Systeme
+            über Schnittstellen und automatisiere wiederkehrende Abläufe.
           </p>
           <p
             style={{
@@ -245,9 +243,8 @@ export default function VisitenkartePage() {
               margin: "0 0 12px",
             }}
           >
-            Aktuell im Austausch mit Handwerksbetrieben, Pflegediensten und
-            Speditionen in Ostfriesland — je nach Branche mit leicht
-            unterschiedlichem Fokus.
+            Beispiele finden Sie in meinem{' '}
+            <a href="/portfolio" style={{ color: colors.accent, textDecoration: "underline" }}>Portfolio</a>.
           </p>
           <p
             style={{
@@ -257,7 +254,7 @@ export default function VisitenkartePage() {
               margin: 0,
             }}
           >
-            Kein Angebot, kein Verkauf — nur das Gespräch.
+            Beschreiben Sie mir Ihre Aufgabe. Umfang und Preis halten wir vor dem Start gemeinsam fest.
           </p>
         </Divider>
 

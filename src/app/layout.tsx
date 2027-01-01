@@ -45,11 +45,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://lyniqmedia.com"),
   title: {
-    default: "LYNIQ — AI Venture Studio aus Ostfriesland",
+    default: "LYNIQ – Web-Apps und Automatisierungen",
     template: "%s | LYNIQ",
   },
   description:
-    "LYNIQ wird zum AI Venture Studio: Wir bauen eigene, KI-native Unternehmen für echte Probleme im Mittelstand.",
+    "Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen und Automatisierungen für Unternehmen und Organisationen.",
   authors: [{ name: "Leon Wenke", url: "https://lyniqmedia.com" }],
   creator: "Leon Wenke",
   publisher: "LYNIQ",
@@ -58,23 +58,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "LYNIQ",
-    title: "LYNIQ — AI Venture Studio",
+    title: "LYNIQ – Web-Apps und Automatisierungen",
     description:
-      "LYNIQ wird zum AI Venture Studio: eigene, KI-native Unternehmen für den Mittelstand.",
+      "Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen und Automatisierungen für Unternehmen und Organisationen.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "LYNIQ — AI Venture Studio",
+        alt: "LYNIQ – Web-Apps und Automatisierungen",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LYNIQ — AI Venture Studio",
+    title: "LYNIQ – Web-Apps und Automatisierungen",
     description:
-      "LYNIQ wird zum AI Venture Studio: eigene, KI-native Unternehmen für den Mittelstand.",
+      "Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen und Automatisierungen für Unternehmen und Organisationen.",
   },
 };
 
