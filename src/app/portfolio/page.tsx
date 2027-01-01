@@ -24,8 +24,8 @@ const EMAIL = "leon.wenke@lyniqmedia.com";
 const INDEX = [
   ["quorum", "Quorum", "Arbeitsplatz der Bundessprecher:innen im Bundesfreiwilligendienst", "Im Einsatz"],
   ["hermann", "Hermann", "Zeiterfassung für Freiwillige im THW", "Im Einsatz"],
-  ["orgflow", "OrgFlow", "Organisation eines Abiturjahrgangs mit 73 Mitgliedern", "Genutzt bis Juni 2026"],
-  ["cabisino", "Cabisino", "Tickets, Einlass und Saalplan für einen Abiball mit 256 Gästen", "Genutzt im Juni 2026"],
+  ["orgflow", "OrgFlow", "Organisation eines Abiturjahrgangs mit 73 Mitgliedern", "Heute inaktiv"],
+  ["cabisino", "Cabisino", "Tickets, Einlass und Saalplan für einen Abiball", "Genutzt im Juni 2026"],
   ["burgerstation", "Burgerstation", "Website mit Bestellstrecke für ein Restaurant in Leer", "Gebaut 2026"],
   ["lernplattformen", "Lernplattformen", "Informatik, Physik und Politik-Wirtschaft fürs Abitur", "Genutzt fürs Abitur 2026"],
 ] as const;
@@ -141,6 +141,7 @@ export default function PortfolioPage() {
           intro="Der gemeinsame Arbeitsplatz der Bundessprecher:innen im Bundesfreiwilligendienst: Aufgaben, Sitzungen, Beschlüsse, Dokumente und Mail an einem Ort."
           facts={[
             ["Für", "Bundessprecher:innen im BFD"],
+            ["Entwicklung", "Von mir allein entwickelt, laufend weitergebaut"],
             ["Stand", "Im Einsatz, wird weiterentwickelt"],
             ["Technik", "Next.js, React, TypeScript, Supabase"],
           ]}
@@ -230,7 +231,6 @@ export default function PortfolioPage() {
                 <li><strong>Kein Konto, kein Server.</strong> Alle Zeiten bleiben im Browser auf dem eigenen Gerät. Die App funktioniert auch ohne Netz.</li>
                 <li><strong>Die Excel-Tabelle hat recht.</strong> Hermann rechnet ihre Formeln nach. Tests vergleichen das Ergebnis mit einer echten Tabellenkalkulation.</li>
                 <li><strong>Signierte QR-Codes.</strong> Die App erkennt, ob ein Aushang echt ist, und prüft beim Stempeln den Standort.</li>
-                <li><strong>393 automatisierte Tests</strong> laufen vor einer Veröffentlichung durch.</li>
               </ul>
             </div>
           </div>
@@ -239,10 +239,10 @@ export default function PortfolioPage() {
         <Case
           id="orgflow"
           title="OrgFlow"
-          intro="Zwei Jahre lang hat mein Abiturjahrgang damit Aufgaben, Schichten und Kasse organisiert."
+          intro="Mein Abiturjahrgang hat damit Aufgaben, Schichten und Kasse organisiert."
           facts={[
             ["Für", "Abiturjahrgang 2026, 73 Mitglieder"],
-            ["Stand", "Abgeschlossen, genutzt 2024 bis Juni 2026"],
+            ["Stand", "Heute inaktiv, genutzt während meiner Schulzeit"],
             ["Technik", "Next.js, TypeScript, Supabase, Stripe"],
           ]}
         >
@@ -255,21 +255,21 @@ export default function PortfolioPage() {
               <h3>Worum es geht</h3>
               <p>
                 Als Jahrgangssprecher war ich für rund 25.000 Euro Budget und die Organisation bis zum Abitur
-                mitverantwortlich. Bei 73 Leuten bleibt die Arbeit schnell an wenigen hängen, wenn niemand sieht, wer schon
+                mitverantwortlich. Bei 73 Leuten blieb die Arbeit schnell an wenigen hängen, wenn niemand sah, wer schon
                 was gemacht hat.
               </p>
               <p>
-                OrgFlow macht das sichtbar. Erledigte Aufgaben und Schichten geben Punkte, und neue Aufgaben lassen sich
-                automatisch zuerst an diejenigen verteilen, die bisher wenig übernommen haben.
+                OrgFlow machte das sichtbar. Erledigte Aufgaben und Schichten gaben Punkte, und neue Aufgaben ließen sich
+                automatisch zuerst an diejenigen verteilen, die bisher wenig übernommen hatten.
               </p>
             </div>
             <div>
-              <h3>Wie es gebaut ist</h3>
+              <h3>Wie es gebaut war</h3>
               <ul>
                 <li><strong>Schichten zum Selbsteintragen</strong>, mit Anwesenheit per QR-Code und Liste als PDF.</li>
                 <li><strong>Kasse mit Kategorien</strong>, laufendem Saldo und CSV-Export für die Abrechnung.</li>
                 <li><strong>Mitglieder per Excel-Import</strong> und Einladungslink, mit Rollen für Leitung, Teams und Mitglieder.</li>
-                <li><strong>Mehrere Organisationen</strong> laufen getrennt voneinander in derselben Anwendung. Ein Abomodell mit Stripe ist angelegt.</li>
+                <li><strong>Mehrere Organisationen</strong> liefen getrennt voneinander in derselben Anwendung. Ein Abomodell mit Stripe war angelegt.</li>
               </ul>
             </div>
           </div>
@@ -288,7 +288,7 @@ export default function PortfolioPage() {
           title="Cabisino"
           intro="Die Ticket-App zu unserem Abiball: online anmelden, QR-Ticket bekommen, am Einlass scannen, Sitzplatz finden."
           facts={[
-            ["Für", "Abiball im Zollhaus Leer, 256 Gäste"],
+            ["Für", "Abiball im Zollhaus Leer"],
             ["Stand", "Abgeschlossen, genutzt im Juni 2026"],
             ["Technik", "Next.js, TypeScript, Supabase, PDF-Export"],
           ]}
@@ -482,8 +482,8 @@ export default function PortfolioPage() {
               entscheide ich.
             </p>
             <p style={{ color: "var(--soft)" }}>
-              Abitur 2026 am Teletta-Groß-Gymnasium in Leer, seit September 2026 Bundesfreiwilliger beim THW. LYNIQ gibt
-              es seit April 2025. Kurse bei Anthropic habe ich zur Claude-API, zu Claude Code und zum Model Context
+              Abitur 2026 am Teletta-Groß-Gymnasium in Leer, seit September 2026 Bundesfreiwilliger beim THW. Das Gewerbe für LYNIQ habe ich
+              am 4. Mai 2025 angemeldet. Kurse bei Anthropic habe ich zur Claude-API, zu Claude Code und zum Model Context
               Protocol abgeschlossen.
             </p>
           </div>

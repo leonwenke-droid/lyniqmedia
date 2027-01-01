@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "LYNIQ — AI Venture Studio";
+export const alt = "LYNIQ – Web-Apps und Automatisierungen";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,7 +72,7 @@ export default async function Image() {
             maxWidth: "800px",
           }}
         >
-          AI Venture Studio.
+          Web-Apps und Automatisierungen.
         </div>
 
         <div
@@ -83,7 +83,7 @@ export default async function Image() {
             color: "rgba(245,249,255,0.5)",
             }}
         >
-          Eigene, KI-native Unternehmen · Ostfriesland
+          Für Unternehmen und Organisationen · Ostfriesland
         </div>
 
         <div

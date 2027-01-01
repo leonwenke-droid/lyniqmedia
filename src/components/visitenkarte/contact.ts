@@ -5,11 +5,11 @@ export const LOCATION = "Holtland, Ostfriesland";
 export const WHATSAPP_HREF = "https://wa.me/4915175007219";
 
 export const BOOKING_EMAIL_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  "Fachgespräch mit LYNIQ",
+  "Projektanfrage LYNIQ",
 )}&body=${encodeURIComponent(
-  "Hallo Leon,\n\nich würde gerne ein Fachgespräch mit LYNIQ vereinbaren.\n\nBeste Grüße\n",
+  "Hallo Leon,\n\nich würde gerne mit Ihnen über ein Projekt sprechen.\n\nBeste Grüße\n",
 )}`;
 
 export const BOOKING_WHATSAPP_HREF = `${WHATSAPP_HREF}?text=${encodeURIComponent(
-  "Hallo Leon, ich würde gerne ein Fachgespräch mit LYNIQ vereinbaren.",
+  "Hallo Leon, ich würde gerne mit Ihnen über ein Projekt sprechen.",
 )}`;

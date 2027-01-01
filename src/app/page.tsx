@@ -4,14 +4,14 @@ import MinimalFooter from "@/components/MinimalFooter";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "LYNIQ — AI Venture Studio aus Ostfriesland",
+  title: "LYNIQ – Web-Apps und Automatisierungen",
   description:
-    "LYNIQ wird zum AI Venture Studio: Wir bauen eigene, KI-native Unternehmen für echte Probleme im Mittelstand.",
+    "Leon Wenke entwickelt mit LYNIQ Web-Apps, interne Tools, Schnittstellen und Automatisierungen für Unternehmen und Organisationen.",
   path: "/",
   absoluteTitle: true,
 });
 
-const EMAIL = "info@lyniqmedia.com";
+const EMAIL = "leon.wenke@lyniqmedia.com";
 
 export default function Home() {
   return (
@@ -42,11 +42,9 @@ export default function Home() {
         </h1>
 
         <div
-          role="note"
-          aria-label="Hinweis zum Unternehmensmodell"
           style={{
             marginTop: 40,
-            maxWidth: 460,
+            maxWidth: 620,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -78,20 +76,28 @@ export default function Home() {
                 boxShadow: "0 0 8px rgba(0,194,203,0.7)",
               }}
             />
-            Wird zum AI Venture Studio
+            Leon Wenke
           </span>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 15,
-              lineHeight: 1.65,
-              color: "rgba(245,249,255,0.62)",
-            }}
-          >
-            LYNIQ baut sich gerade neu auf: Statt Kundenprojekten entwickeln wir
-            eigene, KI-native Unternehmen für echte Probleme im Mittelstand.
-            Mehr dazu in Kürze.
+          <h2 style={{ margin: 0, fontSize: "clamp(28px, 5vw, 42px)", lineHeight: 1.15, fontWeight: 600, color: "#f5f9ff" }}>
+            Web-Apps und Automatisierungen für Unternehmen und Organisationen
+          </h2>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "rgba(245,249,255,0.78)" }}>
+            Ich bin Leon Wenke. Ich entwickle Web-Apps und interne Tools, verbinde bestehende Systeme über Schnittstellen und automatisiere wiederkehrende Abläufe. Auch einzelne, klar abgegrenzte Aufgaben übernehme ich, zum Beispiel Fehlerbehebungen, die Aufbereitung von Excel-Daten oder Erweiterungen bestehender React- und Next.js-Projekte.
           </p>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "rgba(245,249,255,0.78)" }}>
+            Quorum entwickle ich allein und baue es laufend nach den Bedürfnissen unserer Arbeit im Bundessprecherteam des BFD weiter, etwa für Sitzungen, Aufgaben und Protokolle.
+          </p>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "rgba(245,249,255,0.78)" }}>
+            Beschreiben Sie mir kurz Ihre Aufgabe. Bevor ich anfange, halten wir Umfang und Preis gemeinsam fest.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 10 }}>
+            <a href={`mailto:${EMAIL}`} style={{ padding: "12px 18px", borderRadius: 8, background: "#00c2cb", color: "#060d18", textDecoration: "none", fontWeight: 600 }}>
+              Aufgabe per E-Mail schildern
+            </a>
+            <a href="/portfolio" style={{ padding: "12px 18px", borderRadius: 8, border: "1px solid rgba(245,249,255,0.4)", color: "#f5f9ff", textDecoration: "none" }}>
+              Portfolio ansehen
+            </a>
+          </div>
           <a
             href={`mailto:${EMAIL}`}
             style={{
